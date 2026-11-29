@@ -1,8 +1,7 @@
 import QtQuick
 import QtQuick.Controls
-import "../../jsf/Bootstrap.js" as Bs
-import "../../jooyaQuickControls"
-import "../../items/common"
+import "../../javascript/Bootstrap.js" as Bs
+import "../../items"
 import QtQuick.Layouts
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
@@ -21,7 +20,7 @@ JooyaFlickable{
     property int randomT:1
 
     Component.onCompleted: {
-        randomPosition=(Math.random()*100)/2;
+        randomPosition=(Math.random()*100)/3;
         randomRotation=(Math.random()*100)/1.8;
         randomT= (randomPosition%2==0)?1:-1;
         //        appT.findChild(root);
@@ -137,7 +136,7 @@ JooyaFlickable{
                     fillMode: Image.Pad
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.horizontalCenter: parent.horizontalCenter
-                    source:"../../images/common/dots-vertical.png"
+                    source:"../../images/dots-vertical.png"
                 }
                 MouseArea{
                     anchors.fill: parent
@@ -289,7 +288,7 @@ JooyaFlickable{
                             MouseArea{
                                 anchors.fill: parent
                                 onClicked: {
-                                    sv.push("../common/SharePage.qml");
+                                    sv.push("../SharePage.qml");
                                 }
                             }
                         }
@@ -385,17 +384,26 @@ JooyaFlickable{
                 }
             }
 
-            Image {
-                id: imgPaid
+
+            PaidStamp {
+                width: 180
+                height: 72
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.bottom: parent.bottom
-                anchors.bottomMargin: height
+                anchors.bottomMargin: height*3
+
+                stampText: "پرداخت شد"
+
+                stampColor: MaterialStyle.secondary900
+                paperColor: MaterialStyle.secondary300
+
+
                 property bool t: false
-                height: 81
-                width: 81
-                visible: order.paid||order.manualPaid
-                rotation:randomT*randomRotation
-                source:order.paid?"../../images/app/Paid-256.png":"../../images/app/ManualPaid-256.png"
+                // visible: order.paid||order.manualPaid
+                stampRotation: randomT*randomRotation
+                stampOpacity: 0.90
+
+                textureAmount: 4.5
             }
         }
 
