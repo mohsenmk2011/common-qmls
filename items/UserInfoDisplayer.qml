@@ -3,7 +3,6 @@ import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import QtQuick.Layouts
 import QtQuick.Controls
-import "../../jooyaQuickControls"
 import Jooya
 
 Pane {
@@ -29,7 +28,7 @@ Pane {
             fillMode: Image.Pad
             anchors.verticalCenter: parent.verticalCenter
             anchors.horizontalCenter: parent.horizontalCenter
-            source: MaterialStyle.isDark ? "../../images/common/white-balance-sunny.png":"../../images/common/weather-night.png"
+            source: MaterialStyle.isDark ? "../images/white-balance-sunny.png":"../images/weather-night.png"
         }
         onClicked: {
             MaterialStyle.invertTheme();
@@ -53,7 +52,7 @@ Pane {
             height: 96
             Layout.alignment: Qt.AlignLeft | Qt.AlignTop
             source:  user.lastImage.isExists ? user.lastImage.url:""
-            sourceDefault: "../../images/common/account.png"
+            sourceDefault: "../images/account.png"
             MouseArea{
                 anchors.fill: parent
                 onClicked: {
@@ -83,7 +82,7 @@ Pane {
                 anchors.fill: parent
                 onClicked: {
                     drawer.close();
-                    sv.push("../../pages/users/UserDisplayNamePage.qml");
+                    sv.push("../pages/users/UserDisplayNamePage.qml");
                 }
             }
         }

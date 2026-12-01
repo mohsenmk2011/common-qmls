@@ -1,11 +1,10 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import "../../jooyaQuickControls"
+import "../../items"
 import Jooya
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
-import "../../items/common"
 import QtQuick.Shapes
 import "../users"
 import QtWebSockets
@@ -90,7 +89,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/window-close.png"
+                    source: "../../images/window-close.png"
                 }
                 onClicked: {
                     chatManager.selectMode=false;
@@ -131,7 +130,7 @@ Page{
 //                    verticalAlignment: Image.AlignVCenter
 //                    width: 27
 //                    height: 27
-//                    source: "../../images/common/white-balance-sunny.png"
+//                    source: "../../images/white-balance-sunny.png"
 //                }
 //                onClicked: {
 //                }
@@ -144,7 +143,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/delete.png"
+                    source: "../../images/delete.png"
                 }
                 onClicked: {
                     chatManager.deleteChats();
@@ -161,7 +160,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/dots-vertical.png"
+                    source: "../../images/dots-vertical.png"
                 }
                 onClicked: {
                     if(mnuMain.visible){

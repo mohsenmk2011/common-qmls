@@ -3,9 +3,9 @@ import QtQuick.Controls
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import QtQuick.Layouts
-import "../../jsf/Bootstrap.js" as Bs
+import "../../javascript/Bootstrap.js" as Bs
 import Jooya
-import "../../jooyaQuickControls"
+import "../../items"
 
 Item{
     id: root
@@ -56,7 +56,7 @@ Item{
                     fillMode: Image.Pad
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.verticalCenter: parent.verticalCenter
-                    source: "../../images/common/delete.png"
+                    source: "../../images/delete.png"
                 }
                 onClicked: {
                     selectedKeyword=keyword;
@@ -72,15 +72,15 @@ Item{
                     fillMode: Image.Pad
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.verticalCenter: parent.verticalCenter
-                    source: "../../images/common/pencil.png"
+                    source: "../../images/pencil.png"
                 }
                 onClicked: {
-                    svManaging.push("/pages/manager/KeywordAddPage.qml",{keyword:keyword});
+                    svManaging.push("KeywordAddPage.qml",{keyword:keyword});
                 }
             }
             ToolButton{
                 id:btnAdd
-                visible: keyword.parentId==0
+                visible: keyword.parentId===0
                 JooyaToolTip{
                     text: "افزودن کلمه کلیدی"
                 }
@@ -88,11 +88,11 @@ Item{
                     fillMode: Image.Pad
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.verticalCenter: parent.verticalCenter
-                    source: "../../images/common/plus.png"
+                    source: "../../images/plus.png"
                 }
                 onClicked: {
-                    if(keyword.parentId==0){
-                        svManaging.push("/pages/manager/KeywordPage.qml",{parentId:keyword.keywordId});
+                    if(keyword.parentId===0){
+                        svManaging.push("KeywordPage.qml",{parentId:keyword.keywordId});
                     }
                 }
             }

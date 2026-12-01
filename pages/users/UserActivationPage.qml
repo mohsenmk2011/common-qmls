@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
-import "../../jsf/Bootstrap.js" as Bs
-import "../../jooyaQuickControls"
+import "../../javascript/Bootstrap.js" as Bs
+import "../../items"
 import QtQuick.Layouts
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
@@ -58,7 +58,7 @@ Page{
                 color: MaterialStyle.primary100
                 Image {
                     id: imgDefualt
-                    source: "../../images/common/image-filter-hdr.png"
+                    source: "../../images/image-filter-hdr.png"
                     width: 27
                     height: 27
                     visible: !img.visible

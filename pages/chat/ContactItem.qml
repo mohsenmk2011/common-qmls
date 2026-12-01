@@ -3,9 +3,9 @@ import QtQuick.Controls
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import QtQuick.Layouts
-import "../../jsf/Bootstrap.js" as Bs
+import "../../javascript/Bootstrap.js" as Bs
 import Jooya
-import "../../jooyaQuickControls"
+import "../../items"
 
 Item {
     property Contact contact
@@ -34,7 +34,7 @@ Item {
                 Layout.bottomMargin: 9
 
                 source:contact.isExists? contact.url:""
-                sourceDefault: "../../images/common/account.png"
+                sourceDefault: "../../images/account.png"
             }
             Item {
                 Layout.fillWidth: true
@@ -102,13 +102,13 @@ Item {
         JooyaMenuItem{
             jtext: "نقش ها"
             onClicked: {
-                svManaging.push("/pages/manager/UserRolesPage.qml",{user:user});
+                svManaging.push("../../pages/manager/UserRolesPage.qml",{user:user});
             }
         }
         JooyaMenuItem{
             jtext: "خرید ها"
             onClicked: {
-                svManaging.push("/pages/orders/BaskeBankPage.qml",{user:user});
+                svManaging.push("../../pages/orders/BaskeBankPage.qml",{user:user});
             }
         }
     }

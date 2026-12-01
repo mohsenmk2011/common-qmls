@@ -384,7 +384,6 @@ JooyaFlickable{
                 }
             }
 
-
             PaidStamp {
                 width: 180
                 height: 72
@@ -399,10 +398,9 @@ JooyaFlickable{
 
 
                 property bool t: false
-                // visible: order.paid||order.manualPaid
+                visible: order.paid||order.manualPaid
                 stampRotation: randomT*randomRotation
                 stampOpacity: 0.90
-
                 textureAmount: 4.5
             }
         }

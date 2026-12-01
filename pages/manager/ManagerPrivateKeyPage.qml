@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Jooya
 import QtQuick.Layouts
-import "../../jooyaQuickControls"
+import "../../items"
 
 JooyaPage {
     PrivateKeyTool{

@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Controls
-import "../../jooyaQuickControls"
+import "../../items"
 import QtQuick.Layouts
 import QtQuick.Controls.Material
 import Jooya
-import "../../jsf/Bootstrap.js" as Bs
+import "../../javascript/Bootstrap.js" as Bs
 
 JooyaPage {
     id: root

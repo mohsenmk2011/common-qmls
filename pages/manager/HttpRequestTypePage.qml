@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls.Material
 import QtQuick.Controls
-import "../../jooyaQuickControls"
+import "../../items"
 
 JooyaPage {
     id:root

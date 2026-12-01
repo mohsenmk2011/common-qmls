@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
-import "../../jsf/Bootstrap.js" as Bs
-import "../../jooyaQuickControls"
+import "../javascript/Bootstrap.js" as Bs
+import "../items"
 import QtQuick.Layouts
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
@@ -52,7 +52,7 @@ Page{
             txtClicks.text=clicks;
             txtSignedUps.text=signedUps;
         }
-        onIsProcessingChanged: {
+        onIsProcessingChanged:(isProcessing)=> {
             progressIndicator.visible=isProcessing;
         }
     }
@@ -322,7 +322,7 @@ Page{
                 fillMode: Image.Pad
                 Layout.preferredHeight: 16
                 Layout.preferredWidth: 16
-                source: "../../images/common/window-close.png"
+                source: "../images/window-close.png"
             }
             onClicked: {
                 rectCopyClipboard.isVisible=false;

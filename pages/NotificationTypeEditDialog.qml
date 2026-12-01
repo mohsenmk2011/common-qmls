@@ -4,8 +4,8 @@ import QtQuick.Layouts
 import Jooya
 import QtQuick
 import QtQml.Models
-import "../../jooyaQuickControls"
-import "../manager"
+import "../items"
+import "../pages/manager"
 
 Dialog{
     id:notifyTypeDialog
@@ -38,7 +38,7 @@ Dialog{
         Layout.fillWidth: true
         ToolButton{
             contentItem: Image {
-                source: "../../images/common/window-close.png"
+                source: "../images/window-close.png"
                 fillMode: Image.Pad
                 horizontalAlignment: Image.AlignHCenter
                 verticalAlignment: Image.AlignVCenter

@@ -3,8 +3,7 @@ import QtQuick.Controls
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import QtQuick.Layouts
-import "../../jooyaQuickControls"
-import "../../items/common"
+import "../items"
 import Jooya
 
 Flickable {
@@ -111,7 +110,7 @@ Flickable {
                         width: 27
                         height: 27
                         Layout.alignment: Qt.AlignVCenter
-                        source: "../../images/common/bell.png"
+                        source: "../images/bell.png"
                         color: MaterialStyle.iconColor
                     }
                     Text {
@@ -207,7 +206,7 @@ Flickable {
                         width: 27
                         height: 27
                         Layout.alignment: Qt.AlignVCenter
-                        source: "../../images/common/clock-time-nine.png"
+                        source: "../images/clock-time-nine.png"
                         color: MaterialStyle.iconColor
                     }
                     Text {
@@ -299,7 +298,7 @@ Flickable {
                         width: 27
                         height: 27
                         Layout.alignment: Qt.AlignVCenter
-                        source: "../../images/common/repeat.png"
+                        source: "../images/repeat.png"
                         color: MaterialStyle.iconColor
                     }
                     Text {
@@ -528,7 +527,7 @@ Flickable {
                         width: 27
                         height: 27
                         Layout.alignment: Qt.AlignVCenter
-                        source: "../../images/common/brightness-6.png"
+                        source: "../images/brightness-6.png"
                         color: MaterialStyle.iconColor
                     }
                     Text {
@@ -587,7 +586,7 @@ Flickable {
                     spacing: 9
                     IconImage {
                         Layout.alignment: Qt.AlignVCenter
-                        source: "../../images/common/rectangle.png"
+                        source: "../images/rectangle.png"
                         color: MaterialStyle.iconColor
                     }
                     Text {
@@ -641,7 +640,7 @@ Flickable {
                         width: 27
                         height: 27
                         Layout.alignment: Qt.AlignVCenter
-                        source: "../../images/common/palette.png"
+                        source: "../images/palette.png"
                         color: MaterialStyle.iconColor
                     }
                     Text {
@@ -703,7 +702,7 @@ Flickable {
                         width: 27
                         height: 27
                         Layout.alignment: Qt.AlignVCenter
-                        source: "../../images/common/palette.png"
+                        source: "../images/palette.png"
                         color: MaterialStyle.iconColor
                     }
                     Text {
@@ -767,7 +766,7 @@ Flickable {
                         width: 27
                         height: 27
                         Layout.alignment: Qt.AlignVCenter
-                        source: "../../images/common/palette.png"
+                        source: "../images/palette.png"
                         color: MaterialStyle.iconColor
                     }
                     Text {
@@ -829,7 +828,7 @@ Flickable {
                         width: 27
                         height: 27
                         Layout.alignment: Qt.AlignVCenter
-                        source: "../../images/common/refresh.png"
+                        source: "../images/refresh.png"
                         color: MaterialStyle.iconColor
                     }
                     TabButton {

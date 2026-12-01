@@ -4,8 +4,8 @@ import QtQuick.Layouts
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import Jooya
-import "../../jsf/Bootstrap.js" as Bs
-import "../../jooyaQuickControls"
+import "../../javascript/Bootstrap.js" as Bs
+import "../../items"
 
 Page{
     id: root
@@ -59,7 +59,7 @@ Page{
                 color: MaterialStyle.primary100
                 Image {
                     id: imgDefualt
-                    source: "../../images/common/image-filter-hdr.png"
+                    source: "../../images/image-filter-hdr.png"
                     width: 27
                     height: 27
                     visible: !img.visible
@@ -94,7 +94,7 @@ Page{
                     Material.elevation: 1
                     contentItem: Image {
                         fillMode: Image.Pad
-                        source: "../../images/common/download.png"
+                        source: "../../images/download.png"
                     }
                     JooyaToolTip {
                         text:"دانلود عکس"
@@ -142,7 +142,7 @@ Page{
                 highlighted: false
                 enabled: !progressIndicator.visible
 
-                icon.source: "../../images/common/google.png"
+                icon.source: "../../images/google.png"
                 icon.color: "transparent"
                 icon.width: 36
                 text:"ادامه با حساب گوگل"

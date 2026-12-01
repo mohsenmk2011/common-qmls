@@ -3,8 +3,8 @@ import QtQuick.Controls
 import QtQuick.Controls.Material
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import "../../jooyaQuickControls"
-import "../../jsf/Bootstrap.js" as Bs
+import "../../items"
+import "../../javascript/Bootstrap.js" as Bs
 import Jooya
 
 Page {
@@ -66,7 +66,7 @@ Page {
             fillMode: Image.Pad
             anchors.verticalCenter: parent.verticalCenter
             anchors.horizontalCenter: parent.horizontalCenter
-            source: "../../images/common/plus.png"
+            source: "../../images/plus.png"
         }
         onClicked: {
             roleManager.add();

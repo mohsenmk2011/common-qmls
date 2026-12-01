@@ -3,7 +3,7 @@ import QtQuick.Controls
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import QtQuick.Layouts
-import "../../jooyaQuickControls"
+import "../items"
 import Jooya
 
 Page {
@@ -30,7 +30,7 @@ Page {
                     spacing: 9
                     Image{
                         id: imgIcon
-                        source: "../../images/icon.png"
+                        source: "../../app/images/icon.png"
                         Layout.preferredHeight: 171
                         Layout.preferredWidth: 171
                         Layout.alignment: Qt.AlignHCenter

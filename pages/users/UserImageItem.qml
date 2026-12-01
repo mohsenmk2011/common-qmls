@@ -1,11 +1,10 @@
 import QtQuick
 import QtQuick.Controls
 import Jooya
-import "../../jooyaQuickControls"
 import QtQuick.Layouts
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
-import "../../items/common"
+import "../../items"
 
 Rectangle{
     id:itemimg
@@ -14,7 +13,7 @@ Rectangle{
 
     ImageItem{
         imageFile: userImage
-        defaultImageUrl: "../../images/common/account.png"
+        defaultImageUrl: "../../images/account.png"
         anchors.fill: parent
         TagItem{
             text: userImage.persianDate == "" ? "تاریخ تصویر" : userImage.persianDate

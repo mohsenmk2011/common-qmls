@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Controls
-import "../../jsf/Bootstrap.js" as Bs
+import "../../javascript/Bootstrap.js" as Bs
 import Jooya
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
-import "../../jooyaQuickControls"
+import "../../items"
 import QtQuick.Layouts
 
 Dialog {
@@ -36,7 +36,7 @@ Dialog {
             anchors.margins: 0
             ToolButton{
                 contentItem: Image {
-                    source: "../../images/common/window-close.png"
+                    source: "../../images/window-close.png"
                     fillMode: Image.Pad
                     horizontalAlignment: Image.AlignHCenter
                     verticalAlignment: Image.AlignVCenter

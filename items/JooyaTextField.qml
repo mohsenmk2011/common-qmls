@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import "../jsf/Bootstrap.js" as Bs
+import "../javascript/Bootstrap.js" as Bs
 import QtQuick.Layouts
 
 TextField

@@ -2,9 +2,9 @@ import QtQuick.Controls
 import QtQuick.Controls.Material
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import "../../jsf/Bootstrap.js" as Bs
-import "../../jooyaQuickControls"
-import "../common"
+import "../../javascript/Bootstrap.js" as Bs
+import "../../items"
+import ".."
 import Jooya
 import QtQuick
 import QtQml.Models

@@ -4,7 +4,7 @@ import QtQuick.Layouts
 import Jooya
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
-import "../../jooyaQuickControls"
+import "../../items"
 
 Rectangle{
     id:talkItem
@@ -128,23 +128,22 @@ Rectangle{
                         id:imgStatus
                         width: 18
                         height: 18
-                        color: MaterialStyle.iconColor
                         visible: post.fromMe && !talkBusyIndicator.visible
                         source:{
                             if(post.status===TalkStates.NotSend){
-                                return "../../images/chat/clock-time-three-outline.png";
+                                return "../images/chat/clock-time-three-outline.png";
                             }
                             else if(post.status===TalkStates.Send){
-                                return "../../images/chat/check.png";
+                                return "../images/chat/check.png";
                             }
                             else if(post.status===TalkStates.Received){
-                                return "../../images/chat/check-all.png";
+                                return "../images/chat/check-all.png";
                             }
                             else if(post.status===TalkStates.Seen){
-                                return "../../images/chat/check-all.png";
+                                return "../images/chat/check-all.png";
                             }
                             else if(post.status===TalkStates.Deleted){
-                                return "../../images/common/delete.png";
+                                return "../images/delete.png";
                             }
                         }
                         color:post.status!==TalkStates.Seen?MaterialStyle.iconColor:Material.color(Material.Blue)

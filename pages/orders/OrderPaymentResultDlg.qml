@@ -3,7 +3,7 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Controls.Material
 import Jooya
-import "../../jooyaQuickControls"
+import "../../items"
 
 Dialog{
     id: root    
@@ -30,7 +30,7 @@ Dialog{
             anchors.fill: parent
             ToolButton{
                 contentItem: Image {
-                    source:"../../images/common/window-close.png"
+                    source:"../../images/window-close.png"
                     fillMode: Image.Pad
                     horizontalAlignment: Image.AlignHCenter
                     verticalAlignment: Image.AlignVCenter

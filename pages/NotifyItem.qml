@@ -4,9 +4,8 @@ import QtQuick.Controls
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import Jooya
-import "../manager"
-import "../../jooyaQuickControls"
-import "../../items/common"
+import "../pages/manager"
+import "../items"
 
 Item {
     id:notifyItem
@@ -47,7 +46,7 @@ Item {
                     fillMode: Image.Pad
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.horizontalCenter: parent.horizontalCenter
-                    source: "../../images/common/dots-vertical.png"
+                    source: "../images/dots-vertical.png"
                 }
                 onClicked: {
                     mnuNotify.open();
@@ -117,7 +116,7 @@ Item {
             }
             onTriggered: {
                 if(notify.type==NotificationTypes.AppIntroducing){
-                    sv.push("../manager/NotifyAppIntroEditDialog.qml",{notify:notify});
+                    sv.push("../pages/manager/NotifyAppIntroEditDialog.qml",{notify:notify});
                 }
                 else if(notify.type==NotificationTypes.Discount){
                     var discountCom= discountDialogCom.createObject(mainWindow);

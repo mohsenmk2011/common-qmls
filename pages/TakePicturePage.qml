@@ -5,7 +5,7 @@ import QtMultimedia
 import QtQuick.Layouts
 import QtQuick.Window
 import QtSensors
-import "../../jooyaQuickControls"
+import "../items"
 
 
 JooyaPage {
@@ -107,7 +107,7 @@ JooyaPage {
             fillMode: Image.Pad
             anchors.verticalCenter: parent.verticalCenter
             anchors.horizontalCenter: parent.horizontalCenter
-            source: cameraDisplay.visible?"../images/common/camera.png":"../images/common/camera-retake.png"
+            source: cameraDisplay.visible?"../images/camera.png":"../images/camera-retake.png"
         }
         MouseArea{
             anchors.fill: parent
@@ -140,7 +140,7 @@ JooyaPage {
             fillMode: Image.Pad
             anchors.verticalCenter: parent.verticalCenter
             anchors.horizontalCenter: parent.horizontalCenter
-            source: "../images/common/upload.png"
+            source: "../images/upload.png"
         }
         MouseArea{
             anchors.fill: parent

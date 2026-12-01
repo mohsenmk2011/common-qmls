@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Controls.Material
 import Jooya
-import "../../jooyaQuickControls"
+import "../../items"
 
 JooyaGridView{
     id:keywordPage
@@ -52,7 +52,7 @@ JooyaGridView{
             fillMode: Image.Pad
             anchors.verticalCenter: parent.verticalCenter
             anchors.horizontalCenter: parent.horizontalCenter
-            source: "../../images/common/plus.png"
+            source: "../../images/plus.png"
         }
         onClicked: {
             keyManager.addNewItem(parentId);

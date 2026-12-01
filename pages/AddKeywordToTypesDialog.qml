@@ -5,7 +5,7 @@ import QtQuick.Layouts
 import Jooya
 import QtQuick
 import QtQml.Models
-import "../../jooyaQuickControls"
+import "../../items"
 import "../items"
 import "../manager/app"
 import "../manager"

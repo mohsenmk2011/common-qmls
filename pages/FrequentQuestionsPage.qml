@@ -1,14 +1,14 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import "../../jooyaQuickControls"
+import "../items"
 import Jooya
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import QtMultimedia
 import QtQuick.Controls.Material.impl
 import QtQuick.Shapes
-import "../chat"
+import "../pages/chat"
 
 Page{
     id:frequentQuestionsPage
@@ -57,7 +57,7 @@ Page{
             btnGoToEndOfList.isVisible=false;
             console.log("$$$$$onNewTalkIsSending$$$$$$")
         }
-        onTalkSendSucceed: {
+        onPostSendSucceed: {
             if(!chat.isMuted){
                 console.log("sound file url=> "+soundFileUrl)
                 aPlayer.source=soundFileUrl;
@@ -126,7 +126,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/back.png"
+                    source: "../images/back.png"
                 }
                 onClicked: {
 //                    tbMain.visible=true;
@@ -156,7 +156,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/dots-vertical.png"
+                    source: "../images/dots-vertical.png"
                 }
                 onClicked: {
                     if(mnuChat.visible){
@@ -199,7 +199,7 @@ Page{
                     height: visible ? implicitHeight : 0
                     onClicked: {
                         console.log("chat.chatId => "+chat.chatId);
-                        sv.push("../chat/ChatAddPage.qml",{currentChat:chat});
+                        sv.push("chat/ChatAddPage.qml",{currentChat:chat});
                     }
                 }
             }
@@ -217,7 +217,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/window-close.png"
+                    source: "../../images/window-close.png"
                 }
                 onClicked: {
                     chat.selectMode=false;
@@ -245,7 +245,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/delete.png"
+                    source: "../images/delete.png"
                 }
                 onClicked: {
                     chat.deleteTalks();
@@ -259,7 +259,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/dots-vertical.png"
+                    source: "../images/dots-vertical.png"
                 }
                 onClicked: {
                     if(mnuTalks.visible){
@@ -461,7 +461,7 @@ Page{
             color: MaterialStyle.iconColor
             anchors.verticalCenter: parent.verticalCenter
             anchors.horizontalCenter: parent.horizontalCenter
-            source: "../../images/chat/chevron-down.png"
+            source: "../images/chat/chevron-down.png"
         }
         onClicked: {
             console.log("btnGoToEndOfList clicked");
@@ -524,7 +524,7 @@ Page{
                     chat.send(txtSendingTalk.text);
                 }
                 contentItem: Image {
-                    source: "../../images/chat/send.png"
+                    source: "../images/chat/send.png"
                     fillMode: Image.Pad
                     width: 27
                     height: 27

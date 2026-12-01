@@ -1,12 +1,11 @@
 import QtQuick
 import QtQuick.Controls
-import "../../jsf/Bootstrap.js" as Bs
+import "../javascript/Bootstrap.js" as Bs
 import Jooya
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
-import "../../jooyaQuickControls"
+import "../items"
 import QtQuick.Layouts
-import "../../items/common"
 
 Page {
     id:fileExplorerDialog
@@ -30,7 +29,7 @@ Page {
             anchors.margins: 0
             ToolButton{
                 contentItem: Image {
-                    source: "../../images/common/window-close.png"
+                    source: "../images/window-close.png"
                     fillMode: Image.Pad
                     horizontalAlignment: Image.AlignHCenter
                     verticalAlignment: Image.AlignVCenter
@@ -44,7 +43,7 @@ Page {
             }
             ToolButton{
                 contentItem: Image {
-                    source: "../../images/common/magnify.png"
+                    source: "../images/magnify.png"
                     fillMode: Image.Pad
                     horizontalAlignment: Image.AlignHCenter
                     verticalAlignment: Image.AlignVCenter
@@ -81,7 +80,7 @@ Page {
                         console.log("display admin toolbar");
 
                         if(model.url===""&& false){
-                            sv.push("../common/ImageEditor.qml",{imageFile:parent.imageFile,clipSize:Qt.size(300,300)});
+                            sv.push("ImageEditor.qml",{imageFile:parent.imageFile,clipSize:Qt.size(300,300)});
                         }
                         else{
 

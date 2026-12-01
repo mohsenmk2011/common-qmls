@@ -5,9 +5,7 @@ import QtQuick.Layouts
 import Jooya
 import QtQuick
 import QtQml.Models
-import "../../jooyaQuickControls"
-import "../common"
-import "../manager"
+import "../items"
 
 Page {
     id: notifyPage
@@ -122,7 +120,7 @@ Page {
             fillMode: Image.Pad
             anchors.verticalCenter: parent.verticalCenter
             anchors.horizontalCenter: parent.horizontalCenter
-            source: "../../images/common/plus.png"
+            source: "../images/plus.png"
         }
         onClicked: {
             notifyManager.addNew();

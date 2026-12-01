@@ -1,14 +1,13 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import "../../jooyaQuickControls"
+import "../../items"
 import Jooya
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import QtMultimedia
 import QtQuick.Controls.Material.impl
 import QtQuick.Shapes
-import "../../items/common"
 
 Page{
     id:chatPage
@@ -110,7 +109,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/back.png"
+                    source: "../../images/back.png"
                 }
                 onClicked: {
                     tbMain.visible=true;
@@ -151,7 +150,7 @@ Page{
                width: 45
                height: 45
                source: chat.image.isExists ? chat.image.url:""
-               sourceDefault: "../../images/common/account.png"
+               sourceDefault: "../../images/account.png"
                Layout.alignment: Qt.AlignRight|Qt.AlignVCenter
            }
             ToolButton {
@@ -162,7 +161,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/dots-vertical.png"
+                    source: "../../images/dots-vertical.png"
                 }
                 onClicked: {
                     if(mnuChat.visible){
@@ -208,7 +207,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/window-close.png"
+                    source: "../../images/window-close.png"
                 }
                 onClicked: {
                     chat.selectMode=false;
@@ -237,7 +236,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/delete.png"
+                    source: "../../images/delete.png"
                 }
                 onClicked: {
                     chat.deletePosts();
@@ -252,7 +251,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/pencil.png"
+                    source: "../../images/pencil.png"
                 }
                 onClicked: {
                     if(chat.selectedCount==1){
@@ -268,7 +267,7 @@ Page{
                     verticalAlignment: Image.AlignVCenter
                     width: 27
                     height: 27
-                    source: "../../images/common/dots-vertical.png"
+                    source: "../../images/dots-vertical.png"
                 }
                 onClicked: {
                     if(mnuTalks.visible){

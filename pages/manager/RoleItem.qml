@@ -3,9 +3,9 @@ import QtQuick.Controls
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import QtQuick.Layouts
-import "../../jsf/Bootstrap.js" as Bs
+import "../../javascript/Bootstrap.js" as Bs
 import Jooya
-import "../../jooyaQuickControls"
+import "../../items"
 
 Pane{
     id: root
@@ -34,7 +34,7 @@ Pane{
                 fillMode: Image.Pad
                 horizontalAlignment: Image.AlignHCenter
                 verticalAlignment: Image.AlignVCenter
-                source: "../../images/common/delete.png"
+                source: "../../images/delete.png"
             }
             onClicked: {
                 dlgdel.open();
@@ -48,7 +48,7 @@ Pane{
                 fillMode: Image.Pad
                 horizontalAlignment: Image.AlignHCenter
                 verticalAlignment: Image.AlignVCenter
-                source: "../../images/common/pencil.png"
+                source: "../../images/pencil.png"
             }
             onClicked: {
                 svManaging.push("RoleAddPage.qml",{role:role});

@@ -11,7 +11,7 @@ Item{
     signal deleteItem(int itemId);
     Image {
         id: imgDefault
-        source: "../images/common/image-filter-hdr.png"
+        source: "../images/image-filter-hdr.png"
         width: 27
         height: 27
         visible: !img.visible
@@ -35,7 +35,7 @@ Item{
             fillMode: Image.Pad
             anchors.verticalCenter: parent.verticalCenter
             anchors.horizontalCenter: parent.horizontalCenter
-            source: "../images/common/download.png"
+            source: "../images/download.png"
         }
         JooyaToolTip {
             text:"دانلود عکس"

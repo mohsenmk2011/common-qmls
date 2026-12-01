@@ -5,9 +5,8 @@ import JooyaQuick.Controls.Material
 import QtQuick.Dialogs
 import Jooya
 import QtQuick.Layouts
-import "../../items/common"
-import "../../jooyaQuickControls"
-import "../../jsf/JSUtility.js" as Jsu;
+import "../items"
+import "../javascript/JSUtility.js" as Jsu;
 import QtCore
 
 Page {
@@ -249,7 +248,7 @@ Page {
                 visible: !imageOpened
                 contentItem: IconImage {
                     fillMode: Image.Pad
-                    source: "../../images/common/folder-open.png"
+                    source: "../images/folder-open.png"
                     color: MaterialStyle.iconColor
                 }
                 JooyaToolTip {
@@ -266,7 +265,7 @@ Page {
                 visible: imageOpened
                 contentItem: IconImage {
                     fillMode: Image.Pad
-                    source: "../../images/common/cut.png"
+                    source: "../images/cut.png"
                     color: MaterialStyle.iconColor
                 }
                 JooyaToolTip {
@@ -312,7 +311,7 @@ Page {
                 visible: imageOpened
                 contentItem: IconImage {
                     fillMode: Image.Pad
-                    source: "../../images/common/resize.png"
+                    source: "../images/resize.png"
                     color: MaterialStyle.iconColor
                 }
                 JooyaToolTip {

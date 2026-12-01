@@ -39,7 +39,7 @@ Flickable {
             fillMode: Image.Pad
             anchors.verticalCenter: parent.verticalCenter
             anchors.horizontalCenter: parent.horizontalCenter
-            source: "../images/common/refresh.png"
+            source: "../images/refresh.png"
         }
     }
 

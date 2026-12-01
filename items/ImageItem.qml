@@ -4,13 +4,12 @@ import QtQuick.Layouts
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import Jooya
-import "../../jooyaQuickControls"
 
 Item{
     id:imgContainer
 
     property ImageFile imageFile
-    property string defaultImageUrl: "../../images/common/image-filter-hdr.png"
+    property string defaultImageUrl: "../images/image-filter-hdr.png"
     property bool hasImage: imageFile != null
     property alias image: img
     property int imageFillMode: Image.PreserveAspectFit
@@ -52,7 +51,7 @@ Item{
         Material.elevation: 1
         contentItem: Image {
             fillMode: Image.Pad
-            source: "../../images/common/download.png"
+            source: "../images/download.png"
         }
         JooyaToolTip {
             text:"دانلود عکس"

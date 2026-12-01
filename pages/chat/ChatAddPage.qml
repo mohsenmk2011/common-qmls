@@ -3,9 +3,9 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Controls.Material
 import QtQuick.Dialogs
-import "../../jooyaQuickControls"
+import "../../items"
 import "../users"
-import "../../jsf/Bootstrap.js" as Bs
+import "../../javascript/Bootstrap.js" as Bs
 import Jooya
 import JooyaQuick.Controls.Material
 
@@ -58,7 +58,7 @@ Page{
                         fillMode: Image.Pad
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.horizontalCenter: parent.horizontalCenter
-                        source: !currentChat.image.isExists ? "../../images/common/upload.png" : "../../images/common/delete.png"
+                        source: !currentChat.image.isExists ? "../../images/upload.png" : "../../images/delete.png"
                     }
                     JooyaToolTip {
                         text: !currentChat.image.isExists ? "آپلود کردن عکس":"حذف کردن عکس"

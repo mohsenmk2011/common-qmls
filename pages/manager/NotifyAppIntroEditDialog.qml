@@ -2,10 +2,9 @@ import QtQuick.Controls
 import QtQuick.Controls.Material
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import "../../jsf/Bootstrap.js" as Bs
-import "../../jooyaQuickControls"
-import "../../items/common"
-import "../common"
+import "../../javascript/Bootstrap.js" as Bs
+import "../../items"
+import ".."
 import Jooya
 import QtQuick
 import QtQml.Models
@@ -66,7 +65,7 @@ Page {
                         enabled: !notify.isProcessing
                         contentItem: IconImage {
                             fillMode: Image.Pad
-                            source: "../../images/common/folder-open.png"
+                            source: "../images/folder-open.png"
                             color: MaterialStyle.iconColor
                         }
                         JooyaToolTip {
@@ -75,7 +74,7 @@ Page {
                         onClicked: {
                             //notify.loadImageFromFile(fileUrl);
                             console.log("image not selected yet go select");
-                            sv.push("../../pages/common/ImageEditor.qml",{imageFile:notify,clipSize:Qt.size(500,250)});
+                            sv.push("../ImageEditor.qml",{imageFile:notify,clipSize:Qt.size(500,250)});
                         }
                     }
                     ToolButton{
@@ -85,7 +84,7 @@ Page {
                         visible: notify.isExists && (notify.uploadStatus === FileUploadStatus.NotStarted || notify.uploadStatus === FileUploadStatus.Faild)
                         contentItem: IconImage {
                             fillMode: Image.Pad
-                            source: "../../images/common/upload.png"
+                            source: "../images/upload.png"
                             color: MaterialStyle.iconColor
                         }
                         JooyaToolTip {
@@ -103,7 +102,7 @@ Page {
                         visible: notify.isExists
                         contentItem: IconImage {
                             fillMode: Image.Pad
-                            source: "../../images/common/delete.png"
+                            source: "../images/delete.png"
                             color: MaterialStyle.iconColor
                         }
                         JooyaToolTip {
@@ -181,9 +180,9 @@ Page {
             }
             TextFieldLabeld {
                 id:tfImageName
-                title: "نام نگاره"
-                placeholderText2: "نام نگاره"
-                helpTitle: "نام نگاره اجباری نیست"
+                title: "نام تصویر"
+                placeholderText2: "نام تصویر"
+                helpTitle: "نام تصویر اجباری نیست"
                 text: notify.imageName
                 Layout.fillWidth: true
                 Layout.preferredHeight: 54

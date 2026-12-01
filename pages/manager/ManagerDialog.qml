@@ -1,10 +1,10 @@
 import QtQuick
 import QtQuick.Controls
-import "../../jsf/Bootstrap.js" as Bs
+import "../../javascript/Bootstrap.js" as Bs
 import Jooya
 import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
-import "../../jooyaQuickControls"
+import "../../items"
 import QtQuick.Layouts
 
 Dialog {
@@ -25,7 +25,7 @@ Dialog {
             anchors.margins: 0
             ToolButton{
                 contentItem: Image {
-                    source:svManaging.depth>1 ? "../../images/common/back.png": "../../images/common/window-close.png"
+                    source:svManaging.depth>1 ? "../../images/back.png": "../../images/window-close.png"
                     fillMode: Image.Pad
                     horizontalAlignment: Image.AlignHCenter
                     verticalAlignment: Image.AlignVCenter
@@ -61,7 +61,7 @@ Dialog {
             }
             ToolButton{
                 contentItem: Image {
-                    source: MaterialStyle.isDark ? "../../images/common/white-balance-sunny.png":"../../images/common/weather-night.png"
+                    source: MaterialStyle.isDark ? "../../images/white-balance-sunny.png":"../../images/weather-night.png"
                     fillMode: Image.Pad
                     horizontalAlignment: Image.AlignHCenter
                     verticalAlignment: Image.AlignVCenter
@@ -73,7 +73,7 @@ Dialog {
             ToolButton{
                 visible: svManaging.currentItem!=null && svManaging.currentItem.objectName=="UsersPage"
                 contentItem: Image {
-                    source: "../../images/common/magnify.png"
+                    source: "../../images/magnify.png"
                     fillMode: Image.Pad
                     horizontalAlignment: Image.AlignHCenter
                     verticalAlignment: Image.AlignVCenter

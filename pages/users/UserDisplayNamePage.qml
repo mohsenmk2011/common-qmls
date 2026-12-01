@@ -5,7 +5,7 @@ import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import Jooya
 import QtQuick.Dialogs
-import "../../jooyaQuickControls"
+import "../../items"
 
 Page{
     id: root
@@ -54,7 +54,7 @@ Page{
                 color: MaterialStyle.primary100
                 Image {
                     id: imgDefualt
-                    source: "../../images/common/image-filter-hdr.png"
+                    source: "../../images/image-filter-hdr.png"
                     width: 27
                     height: 27
                     visible: !img.visible
@@ -89,7 +89,7 @@ Page{
                     Material.elevation: 1
                     contentItem: Image {
                         fillMode: Image.Pad
-                        source: "../../images/common/download.png"
+                        source: "../../images/download.png"
                     }
                     JooyaToolTip {
                         text:"دانلود عکس"

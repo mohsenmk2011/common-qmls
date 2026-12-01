@@ -3,8 +3,8 @@ import QtQuick.Controls
 import QtQuick.Layouts
 import QtQuick.Controls.Material
 import QtQuick.Dialogs
-import "../../jooyaQuickControls"
-import "../../jsf/Bootstrap.js" as Bs
+import "../../items"
+import "../../javascript/Bootstrap.js" as Bs
 import Jooya
 import JooyaQuick.Controls.Material
 
@@ -157,7 +157,7 @@ JooyaPage{
                         fillMode: Image.Pad
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.horizontalCenter: parent.horizontalCenter
-                        source: (currentImage.fileId !== 0)?"../../images/common/delete.png": "../../images/common/camera.png"
+                        source: (currentImage.fileId !== 0)?"../../images/delete.png": "../../images/camera.png"
                     }
                     JooyaToolTip {
                         text:currentImage.fileId === 0 ? "گرفتن عکس":"حذف کردن عکس"
@@ -166,7 +166,7 @@ JooyaPage{
                         if(currentImage.fileId === 0){
                             console.log("current image is not exists => you can take picture with camera");
                             if(permissionManager.requestCamera()){
-                                sv.push("../common/TakePicturePage.qml",{up:userProfile});
+                                sv.push("../TakePicturePage.qml",{up:userProfile});
                             }
                             else
                             {

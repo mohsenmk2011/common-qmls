@@ -3,7 +3,7 @@ import QtQuick.Controls
 import QtQuick.Controls.Material
 import QtQuick.Layouts
 import Jooya
-import "../../jooyaQuickControls"
+import "../../items"
 
 JooyaFlickable {
     id: root
