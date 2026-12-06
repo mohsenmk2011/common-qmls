@@ -11,7 +11,7 @@ import QtWebView
 
 JooyaFlickable{
     id:root
-    objectName: "BaskeBankPage"
+    objectName: "BasketPage"
     property User user: null
     property string userId: user==null?"":user.userId
 

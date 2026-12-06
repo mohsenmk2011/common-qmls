@@ -80,7 +80,7 @@ Item{
             JooyaMenuItem{
                 jtext: "خرید ها"
                 onClicked: {
-                    svManaging.push("../orders/BaskeBankPage.qml",{user:user});
+                    svManaging.push("../orders/BasketPage.qml",{user:user});
                 }
             }
         }
