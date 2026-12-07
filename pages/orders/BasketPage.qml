@@ -178,7 +178,7 @@ JooyaFlickable{
                         }
                     }
                     JooyaMenuItem{
-                        jtext: "پرداخت"
+                        jtext: "پردخت آزمایشی"
                         enabled: order.paid
                         onClicked: {
                             paymentManager.pay();
