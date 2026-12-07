@@ -157,7 +157,7 @@ JooyaFlickable{
                 JooyaMenu{
                     id:mnuOrder
                     x:btnAdminPayment.x+18
-                    y:btnAdminPayment.y+btnAdminPayment.height+27
+                    y:btnAdminPayment.y+btnAdminPayment.height
                     JooyaMenuItem{
                         jtext:{
                             if(order.manualPaid){
@@ -178,11 +178,19 @@ JooyaFlickable{
                         }
                     }
                     JooyaMenuItem{
-                        jtext: "پردخت آزمایشی"
+                        jtext: "پرداخت آزمایشی"
                         enabled: order.paid
                         onClicked: {
                             paymentManager.pay();
                             btnPay.enabled=false;
+                        }
+                    }
+                    JooyaMenuItem{
+                        jtext:  order.paid? "خارج کردن از حالت پرداخت":"به حالت پرداخت در آور"
+
+                        onClicked: {
+                            mnuOrder.close();
+                            order.setPaidOnServer(!order.paid);
                         }
                     }
                 }
