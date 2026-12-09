@@ -102,7 +102,15 @@ Dialog {
                 imgUrl:model.imageUrl
                 targetUrl:model.url
                 onItemClicked: {
-                    svManaging.push(argUrl);
+                    if(model.url ==="discount")
+                    {
+                        notifyManager.currentType=NotificationTypes.Discount;
+                        svManaging.push("../NotifyDisplayPage.qml");
+                    }
+                    else
+                    {
+                        svManaging.push(argUrl);
+                    }
                 }
             }
             model:lmManagingItems
@@ -120,9 +128,9 @@ Dialog {
                 url:"RolePage.qml"
             }
             ListElement{
-                title: "رمزنگاری"
-                imageUrl:"../../images/manager/cryptography.png"
-                url:"ManagerPrivateKeyPage.qml"
+                title: "تخفیف ها"
+                imageUrl:"../../images/discount.png"
+                url:"discount"
             }
             ListElement{
                 title: "تنظیمات به پرداخت"
