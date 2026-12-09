@@ -2,8 +2,11 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Jooya
+import JooyaQuick.Controls.Material
 
 Dialog {
+
+
     property alias progressIndicatorVisible: bipi.visible
     property bool isBig: false
     property bool isFixHeight: false
@@ -14,7 +17,7 @@ Dialog {
     parent: Overlay.overlay
     dim: true
     Overlay.modeless: Rectangle {
-        color: "#aacfdbe7"
+        color: MaterialStyle.tertiary300
         MouseArea{
             acceptedButtons: Qt.LeftButton|Qt.RightButton
             anchors.fill: parent
