@@ -11,17 +11,58 @@ import QtQml.Models
 import QtCore
 import JooyaQuick.Controls.Material
 
-Page {
-    id: notifyEditorPage
+Dialog {
+    id: notifyEditorDialog
     property Notify notify: null
     Component.onCompleted: {
     }
+
+    Material.roundedScale: Material.NotRounded
+    x:root.width===mainWindow.width?0:(mainWindow.width-root.width)/2
+    height: mainWindow.height
+    width: Bs.bootSize(mainWindow.width,"xs-12 sm-11 md-7 lg-4 xl-4")
+
     objectName: "NotifyEditor"
     padding: 0
     font {
         family: flYekan.name
     }
-    //================================================
+    //================================================[ ToolBar ]==================================
+    header: ToolBar{
+        id: tbheader
+        Material.elevation:1
+        anchors.margins: 9
+        anchors.rightMargin: 18
+        anchors.leftMargin: 18
+
+        Row{
+            anchors.fill: parent
+            anchors.margins: 0
+            ToolButton{
+                contentItem: Image {
+                    source: "../../images/window-close.png"
+                    fillMode: Image.Pad
+                    horizontalAlignment: Image.AlignHCenter
+                    verticalAlignment: Image.AlignVCenter
+                }
+                onClicked: {
+                    close();
+                }
+            }
+            ToolButton{
+                contentItem: Image {
+                    source: MaterialStyle.isDark ? "../../images/white-balance-sunny.png":"../../images/weather-night.png"
+                    fillMode: Image.Pad
+                    horizontalAlignment: Image.AlignHCenter
+                    verticalAlignment: Image.AlignVCenter
+                }
+                onClicked: {
+                    MaterialStyle.invertTheme();
+                }
+            }
+        }
+    }
+    //================================================[ End of ToolBar ]==================================
     Flickable{
         anchors.fill: parent
         contentHeight: mainClm.implicitHeight
@@ -36,8 +77,7 @@ Page {
             Rectangle{
                 id:imgContainer
                 Layout.fillWidth: true
-                // Layout.preferredWidth: notifyEditorPage.width
-                Layout.preferredHeight: notifyEditorPage.height/2
+                Layout.preferredHeight: notifyEditorDialog.height/2
                 color: MaterialStyle.primary100
                 Layout.alignment: Qt.AlignTop
                 ImageItem{
@@ -72,9 +112,9 @@ Page {
                             text: notify.isExists ? "گزینش نگاره ای دیگر" : "گزینش نگاره"
                         }
                         onClicked: {
-                            //notify.loadImageFromFile(fileUrl);
-                            console.log("image not selected yet go select");
-                            sv.push("../ImageEditor.qml",{imageFile:notify,clipSize:Qt.size(500,250)});
+                            console.log("open image editor");
+                            var c= comImageEditor.createObject(mainWindow);
+                            c.open();
                         }
                     }
                     ToolButton{
@@ -191,7 +231,68 @@ Page {
                 onTextChanged: {
                     notify.imageName = text;
                 }
+            }            
+            //================================================ discount ]=========================
+            TextFieldLabeld {
+                id:tfAmount
+                title: "درصد تخفیف"
+                placeholderText2:"درصد تخفیف"
+                text: notify.amount === 0 ?"":notify.amount
+                Layout.fillWidth: true
+                Layout.preferredHeight: 54
+                Layout.leftMargin: 18
+                Layout.rightMargin: 18
+                onTextChanged: {
+                    notify.amount=text;
+                }
             }
+            TextFieldLabeld {
+                id:tfStartDate
+                title: "تاریخ شروع تخفیف"
+                placeholderText2: "تاریخ شروع تخفیف"
+                helpTitle: "یک عدد وارد کنید(بر اساس ساعت)"
+                text: notify.startHour
+                Layout.fillWidth: true
+                Layout.preferredHeight: 54
+                Layout.leftMargin: 18
+                Layout.rightMargin: 18
+                onTextChanged: {
+                    notify.startHour=parseInt(text);
+                }
+            }
+            Button{
+                Material.roundedScale: Material.ExtraSmallScale
+                visible: tfStartDate.visible
+                Layout.fillWidth: true
+                Layout.preferredHeight: 45
+                Layout.leftMargin: 18
+                Layout.rightMargin: 18
+                text: notify.dateString
+            }
+            TextFieldLabeld {
+                id:tfEndDate
+                title: "تاریخ پایان تخفیف"
+                placeholderText2: "تاریخ پایان تخفیف"
+                helpTitle: "یک عدد وارد کنید(بر اساس ساعت)"
+                text: notify.endHour
+                Layout.preferredHeight: 54
+                Layout.fillWidth: true
+                Layout.leftMargin: 18
+                Layout.rightMargin: 18
+                onTextChanged: {
+                    notify.endHour = parseInt(text);
+                }
+            }
+            Button{
+                Material.roundedScale: Material.ExtraSmallScale
+                visible: tfEndDate.visible
+                Layout.fillWidth: true
+                Layout.preferredHeight: 45
+                Layout.leftMargin: 18
+                Layout.rightMargin: 18
+                text: notify.endDateString
+            }
+            //================================================[ end of discount ]=========================
             RowLayout{
                 Layout.fillWidth: true
                 Layout.leftMargin: 18
@@ -249,5 +350,12 @@ Page {
     NotificationTypeEditDialog{
         id:typeDialog
         isInEditPage: true
+    }
+    Component{
+        id:comImageEditor
+        ImageEditor{
+            imageFile:notifyEditorDialog.notify
+            clipSize: Qt.size(500,250)
+        }
     }
 }
