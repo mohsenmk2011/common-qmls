@@ -7,10 +7,138 @@ import Jooya
 import QtQuick.Layouts
 import "../items"
 import "../javascript/JSUtility.js" as Jsu;
+import "../javascript/Bootstrap.js" as Bs
 import QtCore
 
-Page {
+Dialog {
     id:imageEditorPage
+
+    Material.roundedScale: Material.NotRounded
+    height: mainWindow.height
+    width: Bs.bootSize(mainWindow.width,"xs-12 sm-11 md-7 lg-4 xl-4")
+
+    //=================================[ toolbar ]==================================================
+
+    footer: Item{
+        Pane{
+
+            height: 54
+
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 9
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.rightMargin: 9
+            anchors.leftMargin: 9
+            padding: 0
+            Material.elevation: 2
+            Material.background: MaterialStyle.secondary100
+            RowLayout{
+                anchors.fill: parent
+                layoutDirection: Qt.RightToLeft
+                ToolButton{
+                    Layout.preferredHeight: 54
+                    Layout.preferredWidth: 54
+                    visible: !imageOpened
+                    contentItem: IconImage {
+                        fillMode: Image.Pad
+                        source: "../images/folder-open.png"
+                        color: MaterialStyle.iconColor
+                    }
+                    JooyaToolTip {
+                        text: "باز کردن تصویر"
+                    }
+                    onClicked: {
+                        var cd=fileDialogWin.createObject(mainWindow);
+                        cd.open();
+                    }
+                }
+                ToolButton{
+                    Layout.preferredHeight: 54
+                    Layout.preferredWidth: 54
+                    visible: imageOpened
+                    contentItem: IconImage {
+                        fillMode: Image.Pad
+                        source: "../images/cut.png"
+                        color: MaterialStyle.iconColor
+                    }
+                    JooyaToolTip {
+                        text: "برش تصویر"
+                    }
+                    onClicked: {
+                        console.log("image was opened so cut and save it => ");
+                        console.log("image.scale => " +img.scale);
+                        console.log("scaled rect => "+Jsu.convertToQRect(rectScaledImage));
+                        console.log("  clip rect => "+Jsu.convertToQRect(rectClip));
+                        if(!imageUtility.loadFromPath(img.source))
+                        {
+                            console.log("image is not read from path");
+                            return;
+                        }
+                        if(!imageUtility.clip(Qt.rect(rectClip.x-rectScaledImage.x,rectClip.y-rectScaledImage.y,rectClip.width,rectClip.height),img.scale))
+                        {
+                            console.log("cropping image was not succeed");
+                            return;
+                        }
+                        console.log("is going to save image in this url=> "+imageFile.url);
+                        if(!imageUtility.save(imageFile.url))
+                        {
+                            console.log("cropped image was not saved");
+                            return;
+                        }
+                        reloadCount++;
+                        imageFile.url = orginalUrl + "?reload="+reloadCount;
+                        console.log("orginalUrl => "+orginalUrl);
+                        console.log("imageFile.url => "+imageFile.url);
+                        imageFile.uploadStatus = FileUploadStatus.NotStarted;
+                        imageFile.isExists = true;
+                        img.source = imageFile.url;
+                        /// get image to visble area
+                        // todo:make positon of it to center of page ImageEditorUtility.makeItToCenter ofpage
+                        imageEditor.scaledImageRect.x = 0;
+                        imageEditor.scaledImageRect.y = 0;
+                    }
+                }
+                ToolButton{
+                    Layout.preferredHeight: 54
+                    Layout.preferredWidth: 54
+                    visible: imageOpened
+                    contentItem: IconImage {
+                        fillMode: Image.Pad
+                        source: "../images/resize.png"
+                        color: MaterialStyle.iconColor
+                    }
+                    JooyaToolTip {
+                        text: "تغییر اندازه تصویر"
+                    }
+                    onClicked: {
+                        drawerResizeImage.open();
+                    }
+                }
+                Item {
+                    Layout.fillWidth: true
+                }
+                ToolButton{
+                    Layout.preferredHeight: 54
+                    Layout.preferredWidth: 54
+                    contentItem: IconImage {
+                        source: "../images/window-close.png"
+                        fillMode: Image.Pad
+                        color: MaterialStyle.iconColor
+                    }
+                    JooyaToolTip {
+                        text: "بستن ویرایشگر"
+                    }
+                    onClicked: {
+                        close();
+                    }
+                }
+            }
+        }
+    }
+
+    //=================================[ end of toolbar ]===========================================
+
     property ImageFile imageFile: null
     property bool imageOpened: img.source !== "" && img.status === Image.Ready
     property bool imageEditing: false
@@ -223,107 +351,6 @@ Page {
             }
             onRejected: {
                 close();
-            }
-        }
-    }
-    Pane{
-
-        height: 54
-
-        anchors.bottom: parent.bottom
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.rightMargin: 18
-        anchors.leftMargin: 18
-        anchors.bottomMargin: 18
-        padding: 0
-        Material.elevation: 2
-        Material.background: MaterialStyle.secondary100
-        RowLayout{
-            anchors.fill: parent
-            layoutDirection: Qt.RightToLeft
-            ToolButton{
-                Layout.preferredHeight: 54
-                Layout.preferredWidth: 54
-                visible: !imageOpened
-                contentItem: IconImage {
-                    fillMode: Image.Pad
-                    source: "../images/folder-open.png"
-                    color: MaterialStyle.iconColor
-                }
-                JooyaToolTip {
-                    text: "باز کردن تصویر"
-                }
-                onClicked: {
-                    var cd=fileDialogWin.createObject(mainWindow);
-                    cd.open();
-                }
-            }
-            ToolButton{
-                Layout.preferredHeight: 54
-                Layout.preferredWidth: 54
-                visible: imageOpened
-                contentItem: IconImage {
-                    fillMode: Image.Pad
-                    source: "../images/cut.png"
-                    color: MaterialStyle.iconColor
-                }
-                JooyaToolTip {
-                    text: "برش تصویر"
-                }
-                onClicked: {
-                    console.log("image was opened so cut and save it => ");
-                    console.log("image.scale => " +img.scale);
-                    console.log("scaled rect => "+Jsu.convertToQRect(rectScaledImage));
-                    console.log("  clip rect => "+Jsu.convertToQRect(rectClip));
-                    if(!imageUtility.loadFromPath(img.source))
-                    {
-                        console.log("image is not read from path");
-                        return;
-                    }
-                    if(!imageUtility.clip(Qt.rect(rectClip.x-rectScaledImage.x,rectClip.y-rectScaledImage.y,rectClip.width,rectClip.height),img.scale))
-                    {
-                        console.log("cropping image was not succeed");
-                        return;
-                    }
-                    console.log("is going to save image in this url=> "+imageFile.url);
-                    if(!imageUtility.save(imageFile.url))
-                    {
-                        console.log("cropped image was not saved");
-                        return;
-                    }
-                    reloadCount++;
-                    imageFile.url = orginalUrl + "?reload="+reloadCount;
-                    console.log("orginalUrl => "+orginalUrl);
-                    console.log("imageFile.url => "+imageFile.url);
-                    imageFile.uploadStatus = FileUploadStatus.NotStarted;
-                    imageFile.isExists = true;
-                    img.source = imageFile.url;
-                    /// get image to visble area
-                    // todo:make positon of it to center of page ImageEditorUtility.makeItToCenter ofpage
-                    imageEditor.scaledImageRect.x = 0;
-                    imageEditor.scaledImageRect.y = 0;
-                }
-            }
-            ToolButton{
-                Layout.preferredHeight: 54
-                Layout.preferredWidth: 54
-                visible: imageOpened
-                contentItem: IconImage {
-                    fillMode: Image.Pad
-                    source: "../images/resize.png"
-                    color: MaterialStyle.iconColor
-                }
-                JooyaToolTip {
-                    // text: "حذف تصویر"
-                    text: "ریست کردن مکان تصویر"
-                }
-                onClicked: {
-                    drawerResizeImage.open();
-                }
-            }
-            Item {
-                Layout.fillWidth: true
             }
         }
     }
