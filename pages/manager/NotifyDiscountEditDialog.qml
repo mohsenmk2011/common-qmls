@@ -27,9 +27,6 @@ JooyaDialog {
     Component.onCompleted: {
         progressIndicatorVisible=notify.isProcessing;
     }
-    DateTimeUtility{
-        id:dtu
-    }
     header: RowLayout{
         height: 48
         Layout.fillWidth: true
@@ -152,51 +149,6 @@ JooyaDialog {
                         text: notify.name
                         onTextChanged: {
                             notify.name=text;
-                        }
-                    }
-                    TextField {
-                        id:tfAmount
-                        placeholderText: "درصد تخفیف"
-                        color: "#3D3D3D"
-                        Layout.fillWidth: true
-                        text: notify.amount === 0 ?"":notify.amount
-                        onTextChanged: {
-                            notify.amount=text;
-                        }
-                    }
-                    TextField {
-                        id:tfStartDate
-                        placeholderText: "تاریخ شروع تخفیف"
-                        color: "#3D3D3D"
-                        Layout.fillWidth: true
-                        text: dtu.fromDateTime(notify.date)
-                        MouseArea{
-                            anchors.fill: parent
-                            onClicked: {
-                                isSettingStartDate=true;
-                                datePicker.date= dtu.toDateTime(tfStartDate.text);
-                                datePicker.startDate= dtu.toDateTime(tfStartDate.text)
-                                datePicker.endDate= dtu.toDateTime(tfEndDate.text);
-                                datePicker.open();
-
-                            }
-                        }
-                    }
-                    TextField {
-                        id:tfEndDate
-                        placeholderText: "تاریخ پایان تخفیف"
-                        color: "#3D3D3D"
-                        Layout.fillWidth: true
-                        text: dtu.fromDateTime(notify.endDate)
-                        MouseArea{
-                            anchors.fill: parent
-                            onClicked: {
-                                isSettingStartDate=false;
-                                datePicker.date= dtu.toDateTime(tfEndDate.text);
-                                datePicker.startDate= dtu.toDateTime(tfEndDate.text);
-                                datePicker.endDate=dtu.toDateTime(tfEndDate.text);
-                                datePicker.open();
-                            }
                         }
                     }
                     // DatePickerDialog{
