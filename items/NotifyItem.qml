@@ -6,6 +6,7 @@ import JooyaQuick.Controls.Material
 import Jooya
 import "../pages/manager"
 import "../items"
+import "../pages"
 
 Item {
     id:notifyItem
@@ -115,13 +116,8 @@ Item {
                 }
             }
             onTriggered: {
-                if(notify.type==NotificationTypes.AppIntroducing){
-                    sv.push("../pages/manager/NotifyAppIntroEditDialog.qml",{notify:notify});
-                }
-                else if(notify.type==NotificationTypes.Discount){
-                    var discountCom= discountDialogCom.createObject(mainWindow);
-                    discountCom.open();
-                }
+                var c= dialogEditNotify.createObject(mainWindow);
+                c.open();
             }
         }
         MenuItem{
@@ -142,14 +138,15 @@ Item {
     }
 
     Component{
-        id:comTypeDialog
-        NotificationTypeEditDialog{
-            id:typeDialog
+        id:dialogEditNotify
+        NotifyAppIntroEditDialog{
+            notify: notifyItem.notify
         }
     }
     Component{
-        id:discountDialogCom
-        NotifyDiscountEditDialog{
+        id:comTypeDialog
+        NotificationTypeEditDialog{
+            id:typeDialog
         }
     }
     ConfirmationDialog {
