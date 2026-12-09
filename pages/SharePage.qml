@@ -43,7 +43,7 @@ Page{
     property bool linkIsReady: false
     User{
         id:user
-        onReferralInfoIsReady: {
+        onReferralInfoIsReady:(referralLink,clicks,signedUps) => {
             linkIsReady=true
             console.log("referral link => " +referralLink);
             console.log("clicks => " +clicks);
