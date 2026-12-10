@@ -15,8 +15,24 @@ Dialog {
 
     Material.roundedScale: Material.NotRounded
     height: mainWindow.height
-    width: Bs.bootSize(mainWindow.width,"xs-12 sm-11 md-7 lg-4 xl-4")
+    width: mainWindow.width
 
+    //=================================[ Editor Properties ]====================================
+    property string imageUrl: ""
+    property bool imageEditing: false
+    property bool clipImageSaved: false
+    property size clipSize: Qt.size(100,100)
+    property bool isFixedClipSize: true
+    property string orginalUrl: ""
+    property int reloadCount: 0
+    //=================================[ Editor startup ]====================================
+    Component.onCompleted: {
+        console.log("this image is loaded in editor startup => "+imageEditorPage.imageUrl);
+        reloadCount = urlUtility.getQueryValueAsInt("reload",imageFile.url);
+        console.log("reloadCount => "+reloadCount);
+        orginalUrl = urlUtility.removeAllQueries(imageFile.url);
+        console.log("orginalUrl => "+orginalUrl);
+    }
     //=================================[ toolbar ]==================================================
 
     footer: Item{
@@ -39,7 +55,7 @@ Dialog {
                 ToolButton{
                     Layout.preferredHeight: 54
                     Layout.preferredWidth: 54
-                    visible: !imageOpened
+                    visible: !imageViewer.isImageOpened
                     contentItem: IconImage {
                         fillMode: Image.Pad
                         source: "../images/folder-open.png"
@@ -56,7 +72,7 @@ Dialog {
                 ToolButton{
                     Layout.preferredHeight: 54
                     Layout.preferredWidth: 54
-                    visible: imageOpened
+                    visible: imageViewer.isImageOpened
                     contentItem: IconImage {
                         fillMode: Image.Pad
                         source: "../images/cut.png"
@@ -67,15 +83,14 @@ Dialog {
                     }
                     onClicked: {
                         console.log("image was opened so cut and save it => ");
-                        console.log("image.scale => " +img.scale);
                         console.log("scaled rect => "+Jsu.convertToQRect(rectScaledImage));
                         console.log("  clip rect => "+Jsu.convertToQRect(rectClip));
-                        if(!imageUtility.loadFromPath(img.source))
+                        if(!imageUtility.loadFromPath(imageUrl))
                         {
                             console.log("image is not read from path");
                             return;
                         }
-                        if(!imageUtility.clip(Qt.rect(rectClip.x-rectScaledImage.x,rectClip.y-rectScaledImage.y,rectClip.width,rectClip.height),img.scale))
+                        if(!imageUtility.clip(Qt.rect(rectClip.x-rectScaledImage.x,rectClip.y-rectScaledImage.y,rectClip.width,rectClip.height),imageViewer.imageScale))
                         {
                             console.log("cropping image was not succeed");
                             return;
@@ -102,7 +117,7 @@ Dialog {
                 ToolButton{
                     Layout.preferredHeight: 54
                     Layout.preferredWidth: 54
-                    visible: imageOpened
+                    visible: imageViewer.isImageOpened
                     contentItem: IconImage {
                         fillMode: Image.Pad
                         source: "../images/resize.png"
@@ -137,29 +152,16 @@ Dialog {
         }
     }
 
-    //=================================[ end of toolbar ]===========================================
-
-    property ImageFile imageFile: null
-    property bool imageOpened: img.source !== "" && img.status === Image.Ready
-    property bool imageEditing: false
-    property bool clipImageSaved: false
-    property size clipSize: Qt.size(100,100)
-    property bool isFixedClipSize: true
-    property string orginalUrl: ""
-    property int reloadCount: 0
-    Component.onCompleted: {
-        console.log("imageFile.url => "+imageFile.url);
-        reloadCount = urlUtility.getQueryValueAsInt("reload",imageFile.url);
-        console.log("reloadCount => "+reloadCount);
-        orginalUrl = urlUtility.removeAllQueries(imageFile.url);
-        console.log("orginalUrl => "+orginalUrl);
-    }
+    //=================================[ Editor methods ]===========================================
+    /// this method is call when user has selected an image by file dialog
+    /// will set url to image viewer
     function setimageurl(url){
-        img.source = url;
-        imageEditor.clipRect = Jsu.convertToQRect(rectClip);
-        imageEditor.scaledImageRect =  Jsu.convertToQRect(rectScaledImage)
-        imageEditor.imagePosition =  Qt.point(img.x,img.y)
+        imageViewer.imageUrl = url;
+        // imageEditor.clipRect = Jsu.convertToQRect(rectClip);
+        // imageEditor.scaledImageRect =  Jsu.convertToQRect(rectScaledImage)
+        // imageEditor.imagePosition =  Qt.point(img.x,img.y)
     }
+    //=================================[ Editor Backend ]===========================================
     UrlUtility{
         id:urlUtility
     }
@@ -184,17 +186,13 @@ Dialog {
         }
 
     }
-    Image {
-        id:img
-        fillMode: Image.PreserveAspectFit
-        transform: Scale {
-            id: myScale
-            xScale: 1.0
-            yScale: 1.0
-            origin.x: pinchArea.width/2
-            origin.y : pinchArea.height/2
-        }
-        //transformOrigin: Item.BottomRight // default is center
+    //=================================[ Editor UI ]===========================================
+
+    ImageViewerItem{
+        id:imageViewer
+        anchors.fill: parent
+        imageUrl: imageEditorPage.imageUrl
+
     }
     Rectangle{
         id:rectClip
@@ -202,30 +200,55 @@ Dialog {
         height: clipSize.height
         x:(parent.width-width)/2
         y:(parent.height-height)/2
+        property point dragStartPos: Qt.point(x, y)
         color: "transparent"
         border{
             color: "red"
             width: 2
         }
+        DragHandler {
+            id: clipDragHandler
+            target: rectClip
+            acceptedDevices: PointerDevice.Mouse
+                             | PointerDevice.TouchScreen
+                             | PointerDevice.TouchPad
+            acceptedButtons: Qt.LeftButton
+            grabPermissions: PointerHandler.CanTakeOverFromAnything
+
+            onActiveChanged: {
+                if (active) {
+                    // remember the position where the drag started
+                    rectClip.dragStartPos = Qt.point(rectClip.x, rectClip.y)
+                }
+            }
+            onTranslationChanged: {
+                // rectClip's parent is the zoomable content item, so its
+                // unscaled bounds are the clamp limits.
+                var maxX = rectClip.parent.width - rectClip.width
+                var maxY = rectClip.parent.height - rectClip.height
+                rectClip.x = Math.max(0, Math.min(maxX, rectClip.dragStartPos.x + translation.x))
+                rectClip.y = Math.max(0, Math.min(maxY, rectClip.dragStartPos.y + translation.y))
+            }
+        }
     }
     //this rect will draw a border around of scaled image(img)
-    Rectangle{
-        id:rectScaledImage
-        property real tx: img.width-width
-        property real ty: img.height-height
+    // Rectangle{
+    //     id:rectScaledImage
+    //     property real tx: img.width-width
+    //     property real ty: img.height-height
 
-        x: img.x+tx/2
-        y: img.y+ty/2
-        //        anchors.centerIn: img
-        width: img.width*img.scale
-        height: img.height*img.scale
-        color: "transparent"
-        border{
-            color: "green"
-            width: 3
-        }
-        z:img.z+1
-    }
+    //     x: img.x+tx/2
+    //     y: img.y+ty/2
+    //     //        anchors.centerIn: img
+    //     width: img.width*img.scale
+    //     height: img.height*img.scale
+    //     color: "transparent"
+    //     border{
+    //         color: "green"
+    //         width: 3
+    //     }
+    //     z:img.z+1
+    // }
     Text {
         id: txtImageCilppedImageWidth
         text: img.width + "px"
@@ -238,104 +261,7 @@ Dialog {
         anchors.right: rectScaledImage.right
         anchors.verticalCenter: rectScaledImage.verticalCenter
     }
-    PinchArea {
-        id: pinchArea
-        anchors.fill: parent
-        pinch{
-            target: myScale
-            minimumScale: 1
-            maximumScale: 4
-        }
-        onPinchStarted: {
-            console.log("onPinchStarted")
-
-        }
-        onPinchFinished: {
-            console.log("onPinchFinished")
-        }
-        onPinchUpdated: {
-            console.log("------------------< onPinchUpdated >-------------------")
-            // calculate the new scale factor
-            var scaleFactor = pinch.scale / pinch.previousScale
-            if(scaleFactor==1){
-                return;
-            }
-            console.log("scaleFactor=> "+scaleFactor);
-
-            // update the image's scale and position
-            // var oldScale = img.scale;
-            img.scale *= scaleFactor
-
-            // if(!isValidPosition(rectScaledImage,rectClip)){
-            //     console.info("clip rect is going to protrude from scaled image so return");
-            //     img.scale = oldScale;
-            //     return;
-            // }
-        }
-        MouseArea {
-            id: dragArea
-            anchors.fill: parent
-            cursorShape: Qt.PointingHandCursor
-
-            onPressed: {
-                console.log("mouse pressed ");
-                ///save the last postion that mouse is pressed or drag started
-                imageEditor.dragStartPosition = Qt.point(mouse.x,mouse.y);
-            }
-
-            onPositionChanged: {
-                console.log("mouse position changed");
-                if (mouse.buttons === Qt.LeftButton) {
-                    imageEditor.currentPosition = Qt.point(mouse.x,mouse.y);
-                    //                    if(imageEditor.currentOperation==ImageOperationTypes.ClipRectPosition)
-                    //                    {
-                    //                        var clipOldPosition = Qt.point(rectClip.x,rectClip.y);
-                    //                        rectClip.x = clipNewPostion.x;
-                    //                        rectClip.y = clipNewPostion.y;
-                    //                        if(!isValidPosition(rectScaledImage,rectClip)){
-                    //                            console.info("clip rect is going to protrude from scaled image so return");
-                    //                            rectClip.x = clipOldPosition.x;
-                    //                            rectClip.y = clipOldPosition.y;
-                    //                            return;
-                    //                        }
-                    //                    }
-                    //                    else if(imageEditor.currentOperation==ImageOperationTypes.ImagePosition)
-                    //                    {
-                    //                        var imgNewPostion  = Qt.point(dragStartPosImage.x + delta.x,dragStartPosImage.y + delta.y)
-
-                    //                        var imgOldPosition = Qt.point(img.x,img.y);
-                    //                        img.x = imgNewPostion.x;
-                    //                        img.y = imgNewPostion.y;
-                    //                        if(!isValidPosition(rectScaledImage,rectClip)){
-                    //                            img.x = imgOldPosition.x;
-                    //                            img.y = imgOldPosition.y;
-                    //                            return;
-                    //                        }
-                    //                    }
-                }
-            }
-            onWheel: {
-                console.log("delta => "+wheel.angleDelta);
-                // calculate the zoom factor based on the angle delta of the wheel event
-                var zoomFactor = wheel.angleDelta.y > 0 ? 1.01 : 0.99;
-
-                var oldScale = img.scale;
-                // update the scale factor of the item
-                img.scale *= zoomFactor;
-
-                if(!isValidPosition(rectScaledImage,rectClip)){
-                    console.info("clip rect is going to protrude from scaled image so return");
-                    img.scale = oldScale;
-                    return;
-                }
-                // prevent the default scrolling behavior
-                wheel.accepted = true;
-            }
-
-        }
-
-
-    }
+    //=================================[ FileDialog ]==========================
 
     Component{
         id: fileDialogWin
@@ -346,7 +272,7 @@ Dialog {
             currentFolder: StandardPaths.writableLocation(StandardPaths.HomeLocation)
             nameFilters: ["Picture Files(*.jpg *.png)"]
             onAccepted: {
-                console.log("the selected file path => " +fileDialog.selectedFile);
+                console.log("user has selected this file => path => " +fileDialog.selectedFile);
                 setimageurl(fileDialog.selectedFile);
             }
             onRejected: {
@@ -355,6 +281,7 @@ Dialog {
         }
     }
 
+    //=================================[ Image Resize Drawer ]==========================
     Drawer{
         id:drawerResizeImage
         width: parent.width
