@@ -354,8 +354,8 @@ Dialog {
     Component{
         id:comImageEditor
         ImageEditor{
-            imageFile:notifyEditorDialog.notify
-            clipSize: Qt.size(500,250)
+            imageUrl: notifyEditorDialog.notify.url
+            clipSize: Qt.size(300,100)
         }
     }
 }
