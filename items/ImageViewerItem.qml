@@ -2,6 +2,7 @@ import QtQuick
 
 Item {
     id: viewport
+    property bool isImageOpened: img.source !== "" && img.status === Image.Ready
     property string imageUrl: ""
     property alias imageScale: content.scale
     // Allow children declared by the caller to go inside content
