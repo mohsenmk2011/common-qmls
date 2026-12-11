@@ -63,7 +63,7 @@ Dialog {
         }
     }
     //================================================[ End of ToolBar ]==================================
-    Flickable{
+    contentItem: Flickable{
         anchors.fill: parent
         contentHeight: mainClm.implicitHeight
         flickableDirection: Flickable.AutoFlickIfNeeded
