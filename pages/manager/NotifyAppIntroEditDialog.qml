@@ -356,6 +356,10 @@ Dialog {
         ImageEditor{
             imageUrl: notifyEditorDialog.notify.url
             clipSize: Qt.size(300,100)
+            onAccepted:(url) => {
+                console.log("acceepted url => "+ url)
+                notifyEditorDialog.notify.url = url;
+            }
         }
     }
 }
