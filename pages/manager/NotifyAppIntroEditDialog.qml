@@ -231,7 +231,7 @@ Dialog {
                 onTextChanged: {
                     notify.imageName = text;
                 }
-            }            
+            }
             //================================================ discount ]=========================
             TextFieldLabeld {
                 id:tfAmount
@@ -246,51 +246,141 @@ Dialog {
                     notify.amount=text;
                 }
             }
-            TextFieldLabeld {
-                id:tfStartDate
-                title: "تاریخ شروع تخفیف"
-                placeholderText2: "تاریخ شروع تخفیف"
-                helpTitle: "یک عدد وارد کنید(بر اساس ساعت)"
-                text: notify.startHour
-                Layout.fillWidth: true
-                Layout.preferredHeight: 54
-                Layout.leftMargin: 18
-                Layout.rightMargin: 18
-                onTextChanged: {
-                    notify.startHour=parseInt(text);
-                }
-            }
-            Button{
-                Material.roundedScale: Material.ExtraSmallScale
-                visible: tfStartDate.visible
-                Layout.fillWidth: true
-                Layout.preferredHeight: 45
-                Layout.leftMargin: 18
-                Layout.rightMargin: 18
-                text: notify.dateString
-            }
-            TextFieldLabeld {
-                id:tfEndDate
-                title: "تاریخ پایان تخفیف"
-                placeholderText2: "تاریخ پایان تخفیف"
-                helpTitle: "یک عدد وارد کنید(بر اساس ساعت)"
-                text: notify.endHour
+            //===================[ end date ]============================
+            Row{
                 Layout.preferredHeight: 54
                 Layout.fillWidth: true
                 Layout.leftMargin: 18
                 Layout.rightMargin: 18
-                onTextChanged: {
-                    notify.endHour = parseInt(text);
+                TextFieldLabeld {
+                    id:tfStartDate
+                    title: "تاریخ شروع تخفیف"
+                    placeholderText2: "تاریخ شروع تخفیف"
+                    text: notify.dateString
+                    height: 54
+                }
+                RoundButton{
+                    width: 45
+                    height: 45
+                    highlighted: true
+                    anchors.verticalCenter: parent.verticalCenter
+                    contentItem: Image {
+                        fillMode: Image.Pad
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        source: "../../images/plus.png"
+                    }
+                    JooyaToolTip{
+                        text: "افزودن یک ساعت یا یک روز به تاریخ شروع"
+                    }
+                    onClicked: {
+                        notify.changeStartHour();
+                    }
+                }
+                RoundButton{
+                    width: 45
+                    height: 45
+                    highlighted: true
+                    anchors.verticalCenter: parent.verticalCenter
+                    contentItem: Image {
+                        fillMode: Image.Pad
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        source: "../../images/minus.png"
+                    }
+                    JooyaToolTip{
+                        text: "کم کردن یک ساعت یا یک روز از تاریخ شروع"
+                    }
+                    onClicked: {
+                        notify.changeStartHour(false);
+                    }
+                }
+                RoundButton{
+                    width: 45
+                    height: 45
+                    highlighted: true
+                    anchors.verticalCenter: parent.verticalCenter
+                    contentItem: Image {
+                        fillMode: Image.Pad
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        source: "../../images/update.png"
+                    }
+                    JooyaToolTip{
+                        text: "بروز کردن تاریخ شروع به هم اکنون"
+                    }
+                    onClicked: {
+                        notify.resetDateToNow();
+                    }
                 }
             }
-            Button{
-                Material.roundedScale: Material.ExtraSmallScale
-                visible: tfEndDate.visible
+            //===================[ end date ]============================
+            Row{
+                Layout.preferredHeight: 54
                 Layout.fillWidth: true
-                Layout.preferredHeight: 45
                 Layout.leftMargin: 18
                 Layout.rightMargin: 18
-                text: notify.endDateString
+                TextFieldLabeld {
+                    id:tfEndDate
+                    title: "تاریخ پایان تخفیف"
+                    placeholderText2: "تاریخ پایان تخفیف"
+                    text: notify.endDateString
+                    height: 54
+                }
+                RoundButton{
+                    width: 45
+                    height: 45
+                    highlighted: true
+                    anchors.verticalCenter: parent.verticalCenter
+                    contentItem: Image {
+                        fillMode: Image.Pad
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        source: "../../images/plus.png"
+                    }
+                    JooyaToolTip{
+                        text: "افزودن یک ساعت یا یک روز به تاریخ پایان"
+                    }
+                    onClicked: {
+                        notify.changeEndHour();
+                    }
+                }
+                RoundButton{
+                    width: 45
+                    height: 45
+                    highlighted: true
+                    anchors.verticalCenter: parent.verticalCenter
+                    contentItem: Image {
+                        fillMode: Image.Pad
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        source: "../../images/minus.png"
+                    }
+                    JooyaToolTip{
+                        text: "کم کردن یک ساعت یا یک روز از تاریخ پایان"
+                    }
+                    onClicked: {
+                        notify.changeEndHour(false);
+                    }
+                }
+                RoundButton{
+                    width: 45
+                    height: 45
+                    highlighted: true
+                    anchors.verticalCenter: parent.verticalCenter
+                    contentItem: Image {
+                        fillMode: Image.Pad
+                        anchors.verticalCenter: parent.verticalCenter
+                        anchors.horizontalCenter: parent.horizontalCenter
+                        source: "../../images/update.png"
+                    }
+                    JooyaToolTip{
+                        text: "بروز کردن تاریخ پایان به هم اکنون"
+                    }
+                    onClicked: {
+                        notify.resetEndDateToNow();
+                    }
+                }
             }
             //================================================[ end of discount ]=========================
             RowLayout{
@@ -357,10 +447,10 @@ Dialog {
             imageUrl: notifyEditorDialog.notify.url
             clipSize: Qt.size(300,100)
             onAccepted:(url) => {
-                console.log("acceepted url => "+ url)
-                notifyEditorDialog.notify.url = url;
-                notifyEditorDialog.notify.uploadStatus = FileUploadStatus.NotStarted;
-            }
+                           console.log("acceepted url => "+ url)
+                           notifyEditorDialog.notify.url = url;
+                           notifyEditorDialog.notify.uploadStatus = FileUploadStatus.NotStarted;
+                       }
         }
     }
 }
