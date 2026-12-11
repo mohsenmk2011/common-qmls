@@ -128,7 +128,7 @@ Dialog {
                             color: MaterialStyle.iconColor
                         }
                         JooyaToolTip {
-                            text: "بارگذاری نگاره"
+                            text: "آپلود نگاره"
                         }
                         onClicked: {
                             console.log("=> btn upload clicked -> upload notify image");
@@ -359,6 +359,7 @@ Dialog {
             onAccepted:(url) => {
                 console.log("acceepted url => "+ url)
                 notifyEditorDialog.notify.url = url;
+                notifyEditorDialog.notify.uploadStatus = FileUploadStatus.NotStarted;
             }
         }
     }
