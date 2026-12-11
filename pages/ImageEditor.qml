@@ -16,22 +16,21 @@ Dialog {
     Material.roundedScale: Material.NotRounded
     height: mainWindow.height
     width: mainWindow.width
+    padding: 0
 
     //=================================[ Editor Properties ]====================================
-    property string imageUrl: ""
-    property bool imageEditing: false
+    property url imageUrl: ""
     property bool clipImageSaved: false
     property size clipSize: Qt.size(100,100)
     property bool isFixedClipSize: true
-    property string orginalUrl: ""
-    property int reloadCount: 0
+    signal accepted(string url);
     //=================================[ Editor startup ]====================================
     Component.onCompleted: {
-        console.log("this image is loaded in editor startup => "+imageEditorPage.imageUrl);
-        reloadCount = urlUtility.getQueryValueAsInt("reload",imageFile.url);
-        console.log("reloadCount => "+reloadCount);
-        orginalUrl = urlUtility.removeAllQueries(imageFile.url);
-        console.log("orginalUrl => "+orginalUrl);
+        console.log("is loading this image in editor startup => "+imageEditorPage.imageUrl);
+        if(imageEditorPage.imageUrl !== null)
+        {
+            imageEditor.addEditedImageUrl(imageEditorPage.imageUrl);
+        }
     }
     //=================================[ toolbar ]==================================================
 
@@ -85,7 +84,7 @@ Dialog {
                         console.log("image was opened so cut and save it => ");
                         console.log("scaled rect => "+Jsu.convertToQRect(rectScaledImage));
                         console.log("  clip rect => "+Jsu.convertToQRect(rectClip));
-                        if(!imageUtility.loadFromPath(imageUrl))
+                        if(!imageUtility.loadFromPath(imageViewer.imageUrl))
                         {
                             console.log("image is not read from path");
                             return;
@@ -95,23 +94,12 @@ Dialog {
                             console.log("cropping image was not succeed");
                             return;
                         }
-                        console.log("is going to save image in this url=> "+imageFile.url);
-                        if(!imageUtility.save(imageFile.url))
+                        console.log("save croped image => it will save in a random name image => see  imageUtitlity.imageSaved signal");
+                        if(!imageUtility.save())
                         {
                             console.log("cropped image was not saved");
                             return;
                         }
-                        reloadCount++;
-                        imageFile.url = orginalUrl + "?reload="+reloadCount;
-                        console.log("orginalUrl => "+orginalUrl);
-                        console.log("imageFile.url => "+imageFile.url);
-                        imageFile.uploadStatus = FileUploadStatus.NotStarted;
-                        imageFile.isExists = true;
-                        img.source = imageFile.url;
-                        /// get image to visble area
-                        // todo:make positon of it to center of page ImageEditorUtility.makeItToCenter ofpage
-                        imageEditor.scaledImageRect.x = 0;
-                        imageEditor.scaledImageRect.y = 0;
                     }
                 }
                 ToolButton{
@@ -128,6 +116,39 @@ Dialog {
                     }
                     onClicked: {
                         drawerResizeImage.open();
+                    }
+                }
+                ToolButton{
+                    Layout.preferredHeight: 54
+                    Layout.preferredWidth: 54
+                    visible: imageEditor.editedImagesCount >= 1
+                    contentItem: IconImage {
+                        source: "../images/undo.png"
+                        fillMode: Image.Pad
+                        color: MaterialStyle.iconColor
+                    }
+                    JooyaToolTip {
+                        text: "حذف عملیات آخر"
+                    }
+                    onClicked: {
+                        imageEditor.removeLastEditedImageUrl();
+                    }
+                }
+                ToolButton{
+                    Layout.preferredHeight: 54
+                    Layout.preferredWidth: 54
+                    visible: imageViewer.isImageOpened
+                    contentItem: IconImage {
+                        fillMode: Image.Pad
+                        source: "../images/save.png"
+                        color: MaterialStyle.iconColor
+                    }
+                    JooyaToolTip {
+                        text: "انتخاب کردن تصویر"
+                    }
+                    onClicked: {
+                        accepted(imageViewer.imageUrl);
+                        close();
                     }
                 }
                 Item {
@@ -157,17 +178,15 @@ Dialog {
     /// will set url to image viewer
     function setimageurl(url){
         imageViewer.imageUrl = url;
-        // imageEditor.clipRect = Jsu.convertToQRect(rectClip);
-        // imageEditor.scaledImageRect =  Jsu.convertToQRect(rectScaledImage)
-        // imageEditor.imagePosition =  Qt.point(img.x,img.y)
     }
     //=================================[ Editor Backend ]===========================================
-    UrlUtility{
-        id:urlUtility
-    }
-
     ImageUtility{
         id:imageUtility
+        onImageSaved:(savedImageUrl)=>{
+            console.log("last edited image url => "+savedImageUrl);
+            imageViewer.imageUrl =savedImageUrl;
+            imageEditor.addEditedImageUrl(savedImageUrl);
+        }
     }
     ImageEditorUtility{
         id:imageEditor
@@ -181,8 +200,11 @@ Dialog {
         }
         onScaledImageRectChanged: {
             console.log("is updateing image to new position or size")
-            img.x=imageEditor.scaledImageRect.x
-            img.y=imageEditor.scaledImageRect.y
+            imageViewer.imageItem.x=imageEditor.scaledImageRect.x
+            imageViewer.imageItem.y=imageEditor.scaledImageRect.y
+        }
+        onLastEditedImageUrlChanged:(url) => {
+            imageViewer.imageUrl = url;
         }
 
     }
@@ -201,9 +223,10 @@ Dialog {
         x:(parent.width-width)/2
         y:(parent.height-height)/2
         property point dragStartPos: Qt.point(x, y)
-        color: "transparent"
+        color: MaterialStyle.secondary100
+        opacity: 0.27
         border{
-            color: "red"
+            color: MaterialStyle.secondary900
             width: 2
         }
         DragHandler {
@@ -232,34 +255,31 @@ Dialog {
         }
     }
     //this rect will draw a border around of scaled image(img)
-    // Rectangle{
-    //     id:rectScaledImage
-    //     property real tx: img.width-width
-    //     property real ty: img.height-height
-
-    //     x: img.x+tx/2
-    //     y: img.y+ty/2
-    //     //        anchors.centerIn: img
-    //     width: img.width*img.scale
-    //     height: img.height*img.scale
-    //     color: "transparent"
-    //     border{
-    //         color: "green"
-    //         width: 3
-    //     }
-    //     z:img.z+1
-    // }
-    Text {
-        id: txtImageCilppedImageWidth
-        text: img.width + "px"
-        anchors.bottom: rectScaledImage.bottom
-        anchors.horizontalCenter: rectScaledImage.horizontalCenter
-    }
-    Text {
-        id: txtImageCilppedImageHeight
-        text: img.height + "px"
-        anchors.right: rectScaledImage.right
-        anchors.verticalCenter: rectScaledImage.verticalCenter
+    Rectangle{
+        id:rectScaledImage
+        // position/size of the scaled image expressed in viewport coordinates
+        x: imageViewer.contentItem.x
+        y: imageViewer.contentItem.y
+        width: imageViewer.contentItem.width * imageViewer.imageScale
+        height: imageViewer.contentItem.height * imageViewer.imageScale
+        color: "transparent"
+        border{
+            color: "green"
+            width: 3
+        }
+        visible: imageViewer.isImageOpened
+        Text {
+            id: txtImageCilppedImageWidth
+            text: imageViewer.imageItem.width + " px"
+            anchors.top: rectScaledImage.bottom
+            anchors.horizontalCenter: rectScaledImage.horizontalCenter
+        }
+        Text {
+            id: txtImageCilppedImageHeight
+            text: imageViewer.imageItem.height + " px"
+            anchors.left: rectScaledImage.right
+            anchors.verticalCenter: rectScaledImage.verticalCenter
+        }
     }
     //=================================[ FileDialog ]==========================
 
@@ -273,7 +293,8 @@ Dialog {
             nameFilters: ["Picture Files(*.jpg *.png)"]
             onAccepted: {
                 console.log("user has selected this file => path => " +fileDialog.selectedFile);
-                setimageurl(fileDialog.selectedFile);
+                setimageurl(fileDialog.selectedFile);                
+                imageEditor.addEditedImageUrl(fileDialog.selectedFile);
             }
             onRejected: {
                 close();
@@ -294,7 +315,7 @@ Dialog {
                 id: tfWidth
                 title: "پهنای تصویر"
                 placeholderText2: "پهنای تصویر"
-                text: img.width
+                text: imageViewer.imageItem.width
                 Layout.fillWidth: true
                 Layout.preferredHeight: 54
                 Layout.leftMargin: 18
@@ -305,35 +326,19 @@ Dialog {
                 Layout.topMargin: 9
                 text:"تغییر اندازه تصویر"
                 onClicked: {
-                    console.log("image was opened so cut and save it => ");
-                    console.log("image.scale => " +img.scale);
-                    console.log("scaled rect => "+Jsu.convertToQRect(rectScaledImage));
-                    console.log("  clip rect => "+Jsu.convertToQRect(rectClip));
-                    if(!imageUtility.loadFromPath(img.source))
+                    console.log("image was opened ===> resize and save it => ");
+                    if(!imageUtility.loadFromPath(imageViewer.imageUrl))
                     {
                         console.log("image is not read from path");
                         return;
                     }
-                    imageUtility.resize(tfWidth.text,img.height);
-
-                    console.log("is going to save image in this url=> "+imageFile.url);
-                    if(!imageUtility.save(imageFile.url))
+                    imageUtility.resize(tfWidth.text,imageViewer.imageItem.height);
+                    console.log("save croped image => it will save in a random name image => see  imageUtitlity.imageSaved signal ");
+                    if(!imageUtility.save())
                     {
-                        console.log("cropped image was not saved");
+                        console.log("resized image was not saved");
                         return;
                     }
-                    reloadCount++;
-                    imageFile.url = orginalUrl + "?reload="+reloadCount;
-                    console.log("orginalUrl => "+orginalUrl);
-                    console.log("imageFile.url => "+imageFile.url);
-                    imageFile.uploadStatus = FileUploadStatus.NotStarted;
-                    imageFile.isExists = true;
-                    img.source = imageFile.url;
-                    /// get image to visble area
-                    // todo:make positon of it to center of page ImageEditorUtility.makeItToCenter ofpage
-                    imageEditor.scaledImageRect.x = 0;
-                    imageEditor.scaledImageRect.y = 0;
-
                 }
             }
         }
