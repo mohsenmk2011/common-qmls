@@ -93,7 +93,7 @@ Page{
                     Material.elevation: 1
                     contentItem: Image {
                         fillMode: Image.Pad
-                        source: "../../images/common/download.png"
+                        source: "../../images/download.png"
                     }
                     JooyaToolTip {
                         text:"دانلود عکس"

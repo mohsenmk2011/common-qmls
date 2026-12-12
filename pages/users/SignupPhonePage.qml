@@ -13,7 +13,7 @@ Page{
     LoginManager{
         id:lm
         onSignUpPhoneSucceed: {
-            sv.push("qrc:/pages/users/UserActivationPage.qml",{signupResult:result});
+            sv.push("UserActivationPage.qml",{signupResult:result});
         }
     }    
     GoogleAuth{
