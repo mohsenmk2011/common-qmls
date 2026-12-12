@@ -21,8 +21,8 @@ Dialog {
     //=================================[ Editor Properties ]====================================
     property url imageUrl: ""
     property bool clipImageSaved: false
-    property size clipSize: Qt.size(100,100)
-    property bool isFixedClipSize: true
+    property alias currentClipRatio: imageEditor.currentRatio
+    property bool ratioAppliedForCurrentImage: false
     signal accepted(string url);
     //=================================[ Editor startup ]====================================
     Component.onCompleted: {
@@ -112,6 +112,22 @@ Dialog {
                         color: MaterialStyle.iconColor
                     }
                     JooyaToolTip {
+                        text: "نسبت تصویر"
+                    }
+                    onClicked: {
+                        drawerClipRatio.open();
+                    }
+                }
+                ToolButton{
+                    Layout.preferredHeight: 54
+                    Layout.preferredWidth: 54
+                    visible: imageViewer.isImageOpened
+                    contentItem: IconImage {
+                        fillMode: Image.Pad
+                        source: "../images/resize.png"
+                        color: MaterialStyle.iconColor
+                    }
+                    JooyaToolTip {
                         text: "تغییر اندازه تصویر"
                     }
                     onClicked: {
@@ -179,6 +195,15 @@ Dialog {
     function setimageurl(url){
         imageViewer.imageUrl = url;
     }
+    /// recenters the clip rect inside the scaled image and syncs
+    /// imageEditor.clipRect; the size comes from imageEditor.clipSize
+    function recenterClipRect(){
+        var newX = rectScaledImage.x + (rectScaledImage.width - rectClip.width)/2;
+        var newY = rectScaledImage.y + (rectScaledImage.height - rectClip.height)/2;
+        rectClip.x = Math.max(rectScaledImage.x, Math.min(newX, rectScaledImage.right - rectClip.width));
+        rectClip.y = Math.max(rectScaledImage.y, Math.min(newY, rectScaledImage.bottom - rectClip.height));
+        imageEditor.clipRect = Qt.rect(rectClip.x, rectClip.y, rectClip.width, rectClip.height);
+    }
     //=================================[ Editor Backend ]===========================================
     ImageUtility{
         id:imageUtility
@@ -190,7 +215,7 @@ Dialog {
     }
     ImageEditorUtility{
         id:imageEditor
-        hasFixedClipRect: isFixedClipSize
+        currentRatio: ImageRatioTypes.ImageRatioTypesEnum.Ratio1_1
         onClipRectChanged: {
             console.log("is updateing clip rect to new position or size")
             rectClip.x=imageEditor.clipRect.x
@@ -206,6 +231,10 @@ Dialog {
         onLastEditedImageUrlChanged:(url) => {
             imageViewer.imageUrl = url;
         }
+        onClipSizeChanged: {
+            rectClip.width = clipSize.width;
+            rectClip.height = clipSize.height;
+        }
 
     }
     //=================================[ Editor UI ]===========================================
@@ -214,12 +243,17 @@ Dialog {
         id:imageViewer
         anchors.fill: parent
         imageUrl: imageEditorPage.imageUrl
+        onImageUrlChanged: {
+            // a new image is loaded: let the ratio re-apply once its
+            // scaled bounds are known
+            imageEditorPage.ratioAppliedForCurrentImage = false;
+        }
 
     }
     Rectangle{
         id:rectClip
-        width: clipSize.width
-        height: clipSize.height
+        width: imageEditor.clipSize.width
+        height: imageEditor.clipSize.height
         x:(parent.width-width)/2
         y:(parent.height-height)/2
         property point dragStartPos: Qt.point(x, y)
@@ -267,6 +301,31 @@ Dialog {
             color: "green"
             width: 3
         }
+        onWidthChanged: {
+            // keep the C++ side in sync with the visible scaled image bounds,
+            // so updateClipSize() never sees a 0x0 rect
+            imageEditor.scaledImageRect = Qt.rect(x, y, width, height);
+            // apply the current ratio once per opened image, when the scaled
+            // image bounds are first known
+            if(visible && width > 0 && !imageEditorPage.ratioAppliedForCurrentImage)
+            {
+                imageEditorPage.ratioAppliedForCurrentImage = true;
+                imageEditor.updateClipSize(rectScaledImage.width, rectScaledImage.height);
+                recenterClipRect();
+            }
+        }
+        onHeightChanged: {
+            // keep the C++ side in sync with the visible scaled image bounds
+            imageEditor.scaledImageRect = Qt.rect(x, y, width, height);
+        }
+        onXChanged: {
+            // panning moves the scaled image without resizing it
+            imageEditor.scaledImageRect = Qt.rect(x, y, width, height);
+        }
+        onYChanged: {
+            // panning moves the scaled image without resizing it
+            imageEditor.scaledImageRect = Qt.rect(x, y, width, height);
+        }
         visible: imageViewer.isImageOpened
         Text {
             id: txtImageCilppedImageWidth
@@ -298,6 +357,52 @@ Dialog {
             }
             onRejected: {
                 close();
+            }
+        }
+    }
+
+    //=================================[ Image Clip Ratio Drawer ]==========================
+    Drawer{
+        id:drawerClipRatio
+        width: parent.width
+        height: 140
+        edge: Qt.BottomEdge
+        ColumnLayout{
+            anchors.fill: parent
+            spacing: 9
+            Label{
+                text: "نسبت تصویر"
+                Layout.leftMargin: 18
+                Layout.topMargin: 9
+            }
+            RowLayout{
+                Layout.fillWidth: true
+                Layout.leftMargin: 18
+                Layout.rightMargin: 18
+                spacing: 9
+                Repeater{
+                    model: ListModel{
+                        ListElement{ label: "آزاد";  ratio: ImageRatioTypes.ImageRatioTypesEnum.Free }
+                        ListElement{ label: "1:1";   ratio: ImageRatioTypes.ImageRatioTypesEnum.Ratio1_1 }
+                        ListElement{ label: "16:9";  ratio: ImageRatioTypes.ImageRatioTypesEnum.Ratio16_9 }
+                        ListElement{ label: "9:16";  ratio: ImageRatioTypes.ImageRatioTypesEnum.Ratio9_16 }
+                        ListElement{ label: "4:3";   ratio: ImageRatioTypes.ImageRatioTypesEnum.Ratio4_3 }
+                        ListElement{ label: "3:4";   ratio: ImageRatioTypes.ImageRatioTypesEnum.Ratio3_4 }
+                        ListElement{ label: "3:2";   ratio: ImageRatioTypes.ImageRatioTypesEnum.Ratio3_2 }
+                        ListElement{ label: "2:3";   ratio: ImageRatioTypes.ImageRatioTypesEnum.Ratio2_3 }
+                    }
+                    JooyaButton{
+                        required property string label
+                        required property int ratio
+                        text: label
+                        highlighted: imageEditor.currentRatio === ratio
+                        onClicked: {
+                            imageEditor.currentRatio = ratio;
+                            recenterClipRect();
+                            drawerClipRatio.close();
+                        }
+                    }
+                }
             }
         }
     }
