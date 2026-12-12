@@ -445,7 +445,7 @@ Dialog {
         id:comImageEditor
         ImageEditor{
             imageUrl: notifyEditorDialog.notify.url
-            clipSize: Qt.size(300,100)
+            currentClipRatio: ImageRatioTypes.ImageRatioTypesEnum.Ratio16_9
             onAccepted:(url) => {
                            console.log("acceepted url => "+ url)
                            notifyEditorDialog.notify.url = url;
