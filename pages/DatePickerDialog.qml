@@ -1,12 +1,12 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Window
-import Qt.labs.calendar
+// import Qt.labs.calendar
 import QtQuick.Layouts
 import QtQuick.Controls.Material
-import "../../javascript/Bootstrap.js" as Bs
+import "../javascript/Bootstrap.js" as Bs
 import Jooya
-import "../../items"
+import "../items"
 import QtQml
 
 JooyaDialog {
