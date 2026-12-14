@@ -14,13 +14,16 @@ JooyaDialog {
     padding: 0
 
     Material.roundedScale: Material.NotRounded
+    Component.onCompleted: {
+        persianDatePickerManager.reset()
+        // Open on the current month instead of the first page of the window.
+        svMonths.currentIndex = persianDatePickerManager.currentMonthIndex
+    }
 
     onVisibleChanged: {
         console.log("PersianDateTimePicker onVisibleChanged "+ visible)
         backShortcutPersianDatePicker.enabled = visible
         backShortcut.enabled = !visible;
-        if (visible)
-            persianDatePickerManager.reset()
     }
 
     Shortcut {
