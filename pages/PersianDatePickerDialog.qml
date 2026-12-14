@@ -14,8 +14,6 @@ JooyaDialog {
     padding: 0
 
     Material.roundedScale: Material.NotRounded
-    LayoutMirroring.enabled: true
-    LayoutMirroring.childrenInherit: true
 
     onVisibleChanged: {
         console.log("PersianDateTimePicker onVisibleChanged "+ visible)
@@ -65,6 +63,7 @@ JooyaDialog {
                 monthData: model.monthItem
                 onDayClicked: (year, month, day) => {
                     persianDatePickerManager.selectDay(year, month, day)
+                    console.log("one date selected in date picker => "+persianDatePickerManager.selectedDate);
                 }
             }
         }
@@ -86,6 +85,16 @@ JooyaDialog {
             }
         }
         JooyaButton{
+            id: btnOpenTimePicker
+            font.pixelSize: 12
+            text: "ساعت"
+            Layout.fillWidth: true
+            onClicked: {
+                var c = comTimePicker.createObject(mainWindow);
+                c.open();
+            }
+        }
+        JooyaButton{
             id: btnClose
             text: "بستن"
             font.pixelSize: 12
@@ -93,6 +102,24 @@ JooyaDialog {
             Layout.fillWidth: true
             onClicked: {
                 close();
+            }
+        }
+    }
+
+    Component{
+        id:comTimePicker
+        TimePicker{
+            /// set
+            selectedHour: persianDatePickerManager.hour
+            selectedMinute: persianDatePickerManager.minute
+
+            onTimeSelected:(hour,minute) => {
+                console.log("=====[ user has selected this time in time picker dialog ]=======");
+                console.log("hour selected => " + hour);
+                console.log("minute seleted => " + minute)
+                console.log("now set hour and minute of selected date in persianDatePickerManager")
+                persianDatePickerManager.hour = hour;
+                persianDatePickerManager.minute = minute;
             }
         }
     }
