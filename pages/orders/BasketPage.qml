@@ -19,6 +19,7 @@ JooyaFlickable {
     Component.onCompleted: {
         //        appT.findChild(root);
         orderManager.getList(userId,false);
+
     }
     //    AppTutorialManager{
     //        id:appT
@@ -116,9 +117,9 @@ JooyaFlickable {
         }
         BasketIsEmptyItem{
             id:basketIsEmptyItem
-            // anchors.centerIn: parent
-            // anchors.verticalCenter: parent.verticalCenter
-            Layout.alignment: Qt.AlignHCenter|Qt.AlignVCenter
+            orderManager: orderManager
+            userId: root.userId
+            Layout.fillWidth: true
             visible: false
         }
         Repeater{
