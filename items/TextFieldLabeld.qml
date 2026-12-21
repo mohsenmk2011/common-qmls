@@ -28,7 +28,21 @@ TextField{
     background: Rectangle{
         id:tfBack
         color: backColor
-        border.color:  MaterialStyle.primary200
+        border.color:{
+            if(backColor === MaterialStyle.primary100)
+            {
+                return MaterialStyle.primary200;
+            }
+            else if(backColor === MaterialStyle.primary200)
+            {
+                return MaterialStyle.primary300;
+            }
+            // else if(backColor === MaterialStyle.primary300)
+            // {
+            //     return MaterialStyle.primary400;
+            // }
+            return MaterialStyle.primary200;
+        }
         border.width: borderVisible? 2:0
         radius: 3
         Text{
@@ -46,16 +60,30 @@ TextField{
     }
     TitleItem{
         id:tfTitle
-        backColor: MaterialStyle.primary200
+        backColor: {
+            if(tfContent.backColor === MaterialStyle.primary100)
+            {
+                return MaterialStyle.primary200;
+            }
+            else if(tfContent.backColor === MaterialStyle.primary200)
+            {
+                return MaterialStyle.primary300;
+            }
+            // else if(tfContent.backColor === MaterialStyle.primary300)
+            // {
+            //     return MaterialStyle.primary400;
+            // }
+            return MaterialStyle.primary300;
+        }
         x:tfContent.horizontalAlignment===TextField.AlignRight ? tfContent.width - width - 18 : 18
         visible: {
-            if(helpTitle!=""){
-                return tfContent.activeFocus||tfContent.text !="";
+            if(helpTitle!==""){
+                return tfContent.activeFocus||tfContent.text !=="";
             }
-            return tfContent.text !="";
+            return tfContent.text !=="";
         }
         title: {
-            if(helpTitle!=""){
+            if(helpTitle!==""){
                 if(tfContent.text===""){
                     return helpTitle
                 }
