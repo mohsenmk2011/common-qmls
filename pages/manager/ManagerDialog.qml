@@ -6,7 +6,7 @@ import QtQuick.Controls.Material
 import JooyaQuick.Controls.Material
 import "../../items"
 import QtQuick.Layouts
-
+import "../../../app/pages"
 Dialog {
     id: root
     padding: 0
@@ -107,6 +107,21 @@ Dialog {
                         notifyManager.currentType=NotificationTypes.Discount;
                         svManaging.push("../NotifyDisplayPage.qml");
                     }
+                    else if(model.url ==="BankCardsDialog")
+                    {
+                        var c= comBankCardsDialog.createObject(mainWindow);
+                        c.open();
+                    }
+                    else if(model.url ==="BanksDialog")
+                    {
+                        var b= comBanksDialog.createObject(mainWindow);
+                        b.open();
+                    }
+                    else if(model.url ==="PaymentReceiptsDialog")
+                    {
+                        var pr= comPaymentReceiptsDialog.createObject(mainWindow);
+                        pr.open();
+                    }
                     else
                     {
                         svManaging.push(argUrl);
@@ -152,6 +167,36 @@ Dialog {
                 imageUrl:"../../images/manager/keyword.png"
                 url:"KeywordPage.qml"
             }
+            ListElement{
+                title: "کارت های بانکی"
+                imageUrl:"../../images/manager/behpardakht.png"
+                url:"BankCardsDialog"
+            }
+            ListElement{
+                title: "بانک ها"
+                imageUrl:"../../images/manager/behpardakht.png"
+                url:"BanksDialog"
+            }
+            ListElement{
+                title: "رسیدهای پرداخت"
+                imageUrl:"../../images/manager/behpardakht.png"
+                url:"PaymentReceiptsDialog"
+            }
+        }
+    }
+    Component{
+        id: comBankCardsDialog
+        BankCardsDialog{
+        }
+    }
+    Component{
+        id: comBanksDialog
+        BanksDialog{
+        }
+    }
+    Component{
+        id: comPaymentReceiptsDialog
+        PaymentReceiptsDialog{
         }
     }
 }

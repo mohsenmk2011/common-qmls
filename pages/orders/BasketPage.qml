@@ -130,7 +130,7 @@ JooyaFlickable {
                 order:model
                 Material.background: MaterialStyle.primary100
                 Material.elevation: 1
-                Layout.preferredHeight: 540
+                Layout.preferredHeight: 270
                 Layout.fillWidth: true
                 Layout.leftMargin: 9
                 Layout.margins: 9
