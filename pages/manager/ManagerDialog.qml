@@ -182,6 +182,11 @@ Dialog {
                 imageUrl:"../../images/manager/behpardakht.png"
                 url:"PaymentReceiptsDialog"
             }
+            ListElement{
+                title: "سرویس پیامک"
+                imageUrl:"../../images/manager/smartphone.png"
+                url:"SmsServicePage.qml"
+            }
         }
     }
     Component{
