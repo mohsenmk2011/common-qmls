@@ -17,10 +17,37 @@ JooyaFlickable{
     id: root
     Component.onCompleted: {
         smsService.refresh();
+        bankManager.getList();
     }
 
     SmsServiceManager{
         id: smsService
+    }
+
+    // refreshing the bank list here keeps bank_cache (the sender id -> bank
+    // map the java SmsReceiver matches against) current: without this it is
+    // only refreshed when BanksDialog.qml is opened, and a bank added or
+    // enabled after that is silently not captured.
+    BankManager{
+        id: bankManager
+    }
+
+    AndroidPermissionManager{
+        id: permissionManagerSms
+    }
+
+    // android 13+ hides every notification (including the foreground service
+    // one) until POST_NOTIFICATIONS was granted at runtime; BankSmsDialog.qml
+    // requests it too, but this page must not rely on that dialog being opened
+    // first. on android 12 and below the request is granted automatically.
+    // the SMS permissions are requested here as well: without RECEIVE_SMS the
+    // system never delivers SMS_RECEIVED to SmsReceiver, so the service runs
+    // but no new sms is ever captured. on android 12 and below RECEIVE_SMS is
+    // also a runtime permission, so this request is needed there too.
+    function startSmsService(){
+        permissionManagerSms.requestNotification();
+        permissionManagerSms.requestSms();
+        smsService.startService();
     }
 
     Timer{
@@ -67,7 +94,7 @@ JooyaFlickable{
                     enabled: !smsService.isProcessing
                     onToggled: {
                         if(checked){
-                            smsService.startService();
+                            root.startSmsService();
                         }
                         else{
                             smsService.stopService();
@@ -120,7 +147,7 @@ JooyaFlickable{
             highlighted: true
             enabled: !smsService.isProcessing && !smsService.isRunning
             onClicked: {
-                smsService.startService();
+                root.startSmsService();
             }
         }
         JooyaButton{
