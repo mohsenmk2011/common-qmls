@@ -1,11 +1,12 @@
 import QtQuick.Controls
 import QtQuick.Controls.Material
 import QtQuick.Layouts
+import QtQuick
+import QtQml.Models
 import "../../items"
 import "../../javascript/Bootstrap.js" as Bs
 import Jooya
-import QtQuick
-import QtQml.Models
+import JooyaQuick.Controls.Material
 
 //==============================[ sms service page ]==============================
 // manager page for the android SmsService: starts and stops the foreground
