@@ -5,7 +5,7 @@ import QtQuick.Shapes
 import "../items"
 import JooyaQuick.Controls.Material
 
-Dialog {
+JooyaDialog {
             id: page
             objectName: "ImageViewerDialog"
             x: 0

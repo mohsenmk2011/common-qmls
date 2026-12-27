@@ -28,6 +28,30 @@ Dialog {
     }
     closePolicy: Popup.NoAutoClose
 
+    onVisibleChanged: {
+        console.log( objectName + " deactive shortcut "+ visible)
+        if (visible)            
+        {
+            backShortcut.openDialogsCount ++;
+            backShortcutCurrentDialog.enabled = true
+        }
+        else
+        {
+            backShortcut.openDialogsCount --;
+            backShortcutCurrentDialog.enabled = false;
+        }
+    }
+
+    Shortcut {
+        id:backShortcutCurrentDialog
+        context: Qt.WindowShortcut
+        sequences: ["Esc", "Back"]
+
+        onActivated: {
+            console.log("Back Shortcut In " + objectName + " activated");
+            close();
+        }
+    }
 //    WindowSizeManager{
 //        id: windowSizeManager
 
@@ -54,5 +78,5 @@ Dialog {
 //    height:isFixHeight?fixHeight: windowSizeManager.height
     ProgressIndicator{
         id: bipi
-    }   
+    }
 }
