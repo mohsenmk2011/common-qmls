@@ -5,10 +5,10 @@ import QtQuick.Controls.Material
 import Jooya
 import "../../items"
 
-Dialog{
+JooyaDialog{
     id: root    
     parent: ApplicationWindow.overlay
-    closePolicy: Dialog.NoAutoClose
+    closePolicy: JooyaDialog.NoAutoClose
     modal: true
     width: 300
     height: 130

@@ -10,7 +10,7 @@ import "../javascript/JSUtility.js" as Jsu;
 import "../javascript/Bootstrap.js" as Bs
 import QtCore
 
-Dialog {
+JooyaDialog {
     id:imageEditorPage
 
     Material.roundedScale: Material.NotRounded

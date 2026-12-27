@@ -7,7 +7,7 @@ import JooyaQuick.Controls.Material
 import "../../items"
 import QtQuick.Layouts
 
-Dialog {
+JooyaDialog {
     id:root
     Material.roundedScale: Material.NotRounded
     padding: 0

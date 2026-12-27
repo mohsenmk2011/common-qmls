@@ -11,7 +11,7 @@ import QtQml.Models
 import QtCore
 import JooyaQuick.Controls.Material
 
-Dialog {
+JooyaDialog {
     id: notifyEditorDialog
     property Notify notify: null
     Component.onCompleted: {

@@ -7,7 +7,7 @@ import QtQml.Models
 import "../items"
 import "../pages/manager"
 
-Dialog{
+JooyaDialog{
     id:notifyTypeDialog
     Material.roundedScale: Material.ExtraSmallScale
     property bool isInEditPage: false
