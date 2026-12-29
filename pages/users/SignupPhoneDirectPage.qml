@@ -133,7 +133,7 @@ Page{
                 id: btnGoogle
                 highlighted: false
                 enabled: !progressIndicator.visible
-
+                visible:CurrentApplication.hasGoogleSigning
                 icon.source: "../../images/google.png"
                 icon.color: "transparent"
                 icon.width: 36
