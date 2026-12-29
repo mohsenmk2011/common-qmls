@@ -18,7 +18,7 @@ JooyaFlickable {
 
     Component.onCompleted: {
         //        appT.findChild(root);
-        orderManager.getList(userId,false);
+        orderManager.getBasket(userId);
 
     }
     //    AppTutorialManager{
