@@ -71,7 +71,7 @@ Flickable {
         //===========================< END OF current application settings >====================================
         Pane{
             id:paneAlarm
-            visible: ApplicationAlarmSettings.hasAlarm
+            visible: true//ApplicationAlarmSettings.hasAlarm
             Material.elevation: 1
             Material.background: MaterialStyle.primary100
             Layout.fillWidth: true
@@ -507,15 +507,11 @@ Flickable {
             padding: 0
             Layout.fillWidth: true
             Layout.margins: 9
-            Layout.leftMargin: 0
-            Layout.rightMargin: 0
             implicitHeight: clmTheme.implicitHeight
             // The settings page mirrors the whole tree. This card lays its rows out
             // right-to-left explicitly, so inherited mirroring is switched off here:
             // with it on, layout rows placed the leading items off the card and they
             // silently did not paint.
-            LayoutMirroring.enabled: false
-            LayoutMirroring.childrenInherit: false
             Column{
                 id:clmTheme
                 width: parent.width
