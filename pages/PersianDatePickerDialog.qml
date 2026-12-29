@@ -82,7 +82,10 @@ JooyaDialog {
             font.pixelSize: 12
             text: "انتخاب"
             Layout.fillWidth: true
+            enabled: persianDatePickerManager.hasSelection
             onClicked: {
+                if (!persianDatePickerManager.hasSelection)
+                    return;
                 dateSelected(persianDatePickerManager.selectedDate);
                 close();
             }
