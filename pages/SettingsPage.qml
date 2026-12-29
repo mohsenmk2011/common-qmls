@@ -507,69 +507,74 @@ Flickable {
             padding: 0
             Layout.fillWidth: true
             Layout.margins: 9
+            Layout.leftMargin: 0
+            Layout.rightMargin: 0
             implicitHeight: clmTheme.implicitHeight
-            // The settings page mirrors the whole tree. This card lays its rows out
+            // The settings page mirrors its whole tree. This card builds its layouts
             // right-to-left explicitly, so inherited mirroring is switched off here:
-            // with it on, layout rows placed the leading items off the card and they
-            // silently did not paint.
-            Column{
+            // with it on, the layout rows placed the leading items outside the card
+            // and they silently did not paint.
+            ColumnLayout{
                 id:clmTheme
-                width: parent.width
-                spacing: 0
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                spacing: 9
                 //---------------------------[ card header ]---------------------------
-                Item {
-                    width: parent.width
-                    height: 61
-                    Text {
-                        x: 18
-                        y: 9
-                        text: qsTr("ظاهر برنامه")
-                        color: MaterialStyle.primaryTextColor
-                        font{
-                            family:flYekan.name
-                            pixelSize: 27
-                        }
+                Text {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18
+                    Layout.rightMargin: 18
+                    Layout.topMargin: 9
+                    text: qsTr("ظاهر برنامه")
+                    color: MaterialStyle.primaryTextColor
+                    font{
+                        family:flYekan.name
+                        pixelSize: 27
                     }
-                    Text {
-                        x: 18
-                        y: 43
-                        text: qsTr("پوسته، پس‌زمینه و رنگ‌های برنامه")
-                        color: MaterialStyle.secondaryTextColor
-                        font{
-                            family:flYekan.name
-                            pixelSize: 12
-                        }
+                }
+                Text {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18
+                    Layout.rightMargin: 18
+                    text: qsTr("پوسته، پس‌زمینه و رنگ‌های برنامه")
+                    color: MaterialStyle.secondaryTextColor
+                    font{
+                        family:flYekan.name
+                        pixelSize: 12
                     }
                 }
                 Separator {
-                    width: parent.width - 9
-                    x: 4.5
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 4.5
+                    Layout.rightMargin: 4.5
                     color: MaterialStyle.secondary200
                 }
                 //---------------------------[ theme mode ]---------------------------
-                Item {
-                    width: parent.width
-                    height: 54
+                RowLayout{
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18
+                    Layout.rightMargin: 18
+                    spacing: 9
                     IconImage {
-                        x: 18
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 27
-                        height: 27
+                        Layout.preferredWidth: 27
+                        Layout.preferredHeight: 27
+                        Layout.alignment: Qt.AlignVCenter
                         source: "../images/brightness-6.png"
                         color: MaterialStyle.iconColor
                     }
                     Text {
-                        x: 54
-                        anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("پوسته")
                         color: MaterialStyle.primaryTextColor
                         font{
                             family:flYekan.name
                         }
                     }
+                    Item {
+                        Layout.fillWidth: true
+                    }
                     Text {
-                        x: swTheme.x - width - 9
-                        anchors.verticalCenter: parent.verticalCenter
+                        id:lblThemeLight
                         text: qsTr("روشن")
                         color: MaterialStyle.primaryTextColor
                         font{
@@ -578,8 +583,6 @@ Flickable {
                     }
                     Switch{
                         id:swTheme
-                        x: parent.width - 18 - 76 - 9 - 25
-                        anchors.verticalCenter: parent.verticalCenter
                         checked: MaterialStyle.isDark
                         onToggled: {
                             if(checked){
@@ -591,9 +594,7 @@ Flickable {
                         }
                     }
                     Text {
-                        x: parent.width - width - 18
-                        anchors.verticalCenter: parent.verticalCenter
-                        id: txtDark
+                        id:lblThemeDark
                         text: qsTr("تاریک")
                         color: MaterialStyle.primaryTextColor
                         font{
@@ -602,34 +603,35 @@ Flickable {
                     }
                 }
                 Separator {
-                    width: parent.width - 9
-                    x: 4.5
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 4.5
+                    Layout.rightMargin: 4.5
                     color: MaterialStyle.secondary200
                 }
                 //---------------------------[ card background ]---------------------------
-                Item {
-                    width: parent.width
-                    height: 54
+                RowLayout{
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18
+                    Layout.rightMargin: 18
+                    spacing: 9
                     IconImage {
-                        x: 18
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 27
-                        height: 27
+                        Layout.preferredWidth: 27
+                        Layout.preferredHeight: 27
+                        Layout.alignment: Qt.AlignVCenter
                         source: "../images/rectangle.png"
                         color: MaterialStyle.iconColor
                     }
                     Text {
-                        x: 54
-                        anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("پس زمینه کارت ها")
                         color: MaterialStyle.primaryTextColor
                         font{
                             family:flYekan.name
                         }
                     }
+                    Item {
+                        Layout.fillWidth: true
+                    }
                     Text {
-                        x: swUserWhiteBackColor.x - width - 9
-                        anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("رنگی")
                         color: MaterialStyle.primaryTextColor
                         font{
@@ -638,16 +640,12 @@ Flickable {
                     }
                     Switch{
                         id:swUserWhiteBackColor
-                        x: parent.width - 18 - 76 - 9 - 25
-                        anchors.verticalCenter: parent.verticalCenter
                         checked: MaterialStyle.useWhiteBackColor
                         onToggled: {
                             MaterialStyle.useWhiteBackColor = checked;
                         }
                     }
                     Text {
-                        x: parent.width - width - 18
-                        anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("سفید")
                         color: MaterialStyle.primaryTextColor
                         font{
@@ -656,113 +654,128 @@ Flickable {
                     }
                 }
                 Separator {
-                    width: parent.width - 9
-                    x: 4.5
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 4.5
+                    Layout.rightMargin: 4.5
                     color: MaterialStyle.secondary200
                 }
                 //---------------------------[ accent colors ]---------------------------
-                Item {
-                    width: parent.width
-                    height: 54
+                RowLayout{
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18
+                    Layout.rightMargin: 18
+                    spacing: 9
                     IconImage {
-                        x: 18
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 27
-                        height: 27
+                        Layout.preferredWidth: 27
+                        Layout.preferredHeight: 27
+                        Layout.alignment: Qt.AlignVCenter
                         source: "../images/palette.png"
                         color: MaterialStyle.iconColor
                     }
                     Text {
-                        x: 54
-                        anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("رنگ‌های برنامه")
                         color: MaterialStyle.primaryTextColor
                         font{
                             family:flYekan.name
                         }
                     }
+                    Item {
+                        Layout.fillWidth: true
+                    }
                 }
-                Item {
-                    width: parent.width
-                    height: 33
+                RowLayout{
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18
+                    Layout.rightMargin: 18
+                    spacing: 9
                     Text {
-                        x: 18
-                        anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("رنگ نخستین")
                         color: MaterialStyle.primaryTextColor
                         font{
                             family:flYekan.name
                         }
                     }
+                    Item {
+                        Layout.fillWidth: true
+                    }
                 }
                 ThemeColorGrid{
                     id:gvPrimaryColor
-                    x: 18
-                    width: parent.width - 36
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18
+                    Layout.rightMargin: 18
                     selectedColor: MaterialStyle.primary
                     onColorPicked: function(colorCode){ MaterialStyle.primary = colorCode; }
                 }
-                Item {
-                    width: parent.width
-                    height: 33
+                RowLayout{
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18
+                    Layout.rightMargin: 18
+                    spacing: 9
                     Text {
-                        x: 18
-                        anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("رنگ دوم")
                         color: MaterialStyle.primaryTextColor
                         font{
                             family:flYekan.name
                         }
                     }
+                    Item {
+                        Layout.fillWidth: true
+                    }
                 }
                 ThemeColorGrid{
                     id:gvSecondaryColor
-                    x: 18
-                    width: parent.width - 36
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18
+                    Layout.rightMargin: 18
                     selectedColor: MaterialStyle.secondary
                     onColorPicked: function(colorCode){ MaterialStyle.secondary = colorCode; }
                 }
-                Item {
-                    width: parent.width
-                    height: 33
+                RowLayout{
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18
+                    Layout.rightMargin: 18
+                    spacing: 9
                     Text {
-                        x: 18
-                        anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("رنگ سوم")
                         color: MaterialStyle.primaryTextColor
                         font{
                             family:flYekan.name
                         }
                     }
+                    Item {
+                        Layout.fillWidth: true
+                    }
                 }
                 ThemeColorGrid{
                     id:gvTertiaryColor
-                    x: 18
-                    width: parent.width - 36
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18
+                    Layout.rightMargin: 18
                     selectedColor: MaterialStyle.tertiary
                     onColorPicked: function(colorCode){ MaterialStyle.tertiary = colorCode; }
                 }
                 Separator {
-                    width: parent.width - 9
-                    x: 4.5
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 4.5
+                    Layout.rightMargin: 4.5
                     color: MaterialStyle.secondary200
                 }
                 //---------------------------[ reset to default ]---------------------------
-                Item {
-                    width: parent.width
-                    height: 63
+                RowLayout{
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 18
+                    Layout.rightMargin: 18
+                    Layout.bottomMargin: 9
+                    spacing: 9
                     IconImage {
-                        x: 18
-                        anchors.verticalCenter: parent.verticalCenter
-                        width: 27
-                        height: 27
+                        Layout.preferredWidth: 27
+                        Layout.preferredHeight: 27
+                        Layout.alignment: Qt.AlignVCenter
                         source: "../images/refresh.png"
                         color: MaterialStyle.iconColor
                     }
                     JooyaButton {
-                        x: 54
-                        width: parent.width - 54 - 18
-                        anchors.verticalCenter: parent.verticalCenter
                         text: qsTr("بازگردانی به حالت پیش فرض")
                         onClicked: {
                             resetThemeDialog.open();
