@@ -430,7 +430,7 @@ Flickable {
                     spacing: 0
                     JooyaButton{
                         text: alarmManager.isUpAndRunning?"پایان دادن به هشدار": "یاد آوری"
-                        Layout.preferredWidth: paneAlarm.width/2
+                        Layout.fillWidth: true
                         Layout.leftMargin: 3
                         Layout.rightMargin: 3
                         onClicked: {
@@ -477,7 +477,7 @@ Flickable {
                     }
                     JooyaButton{
                         text: "پیش نمایش هشدار"
-                        Layout.preferredWidth: paneAlarm.width/2
+                        Layout.fillWidth: true
                         Layout.leftMargin: 3
                         Layout.rightMargin: 3
                         onClicked: {
