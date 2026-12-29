@@ -33,18 +33,17 @@ Dialog {
         if (visible)            
         {
             backShortcut.openDialogsCount ++;
-            backShortcutCurrentDialog.enabled = true
         }
         else
         {
-            backShortcut.openDialogsCount --;
-            backShortcutCurrentDialog.enabled = false;
+            backShortcut.openDialogsCount = Math.max(0, backShortcut.openDialogsCount - 1);
         }
     }
 
     Shortcut {
         id:backShortcutCurrentDialog
         context: Qt.WindowShortcut
+        enabled: visible
         sequences: ["Esc", "Back"]
 
         onActivated: {
