@@ -15,6 +15,8 @@ Pane {
     property int fontSize: 15
     property bool yesHighlighted: false
     property bool noHighlighted: true
+    property bool yesVisible: true
+    property bool noVisible: true
     property string yesButtonText: "آری"
     property string noButtonText: "خیر"
 
@@ -47,6 +49,7 @@ Pane {
                 Material.roundedScale: Material.ExtraSmallScale
                 Layout.fillWidth: true
                 highlighted: yesHighlighted
+                visible:yesVisible
                 text: yesButtonText
                 onClicked: {
                     console.log("yes button clicked :>")
@@ -58,6 +61,7 @@ Pane {
                 Material.roundedScale: Material.ExtraSmallScale
                 Layout.fillWidth: true
                 highlighted: noHighlighted
+                visible:noVisible
                 text: noButtonText
 
                 onClicked: {
